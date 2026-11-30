@@ -1,31 +1,129 @@
 ---
 /**
- * A five-line music staff used as a divider, with a few note heads
- * tracing a small melody. Purely decorative.
+ * A short engraved score used as a divider on the Music page:
+ * treble clef, G major (F#), 2/4, a small gaita-like melody with
+ * stems, beams, bar lines and a final double bar. Decorative only.
  */
+import { gClef, sharp, timeSig2, timeSig4, noteheadBlack, noteheadHalf } from './musicGlyphs';
+
 interface Props {
   class?: string;
 }
 const { class: className = '' } = Astro.props;
-// x position (0-1000), staff step (0 = bottom line, 8 = top line; odd = space)
-const notes = [
-  [120, 2], [190, 4], [260, 5], [330, 4], [400, 6], [470, 7], [540, 5],
-  [610, 4], [680, 2], [750, 3], [820, 4], [890, 1],
+
+// Geometry (viewBox units). One staff space = 10.
+const SP = 10;
+const TOP = 25; // top line y
+const lineY = (i: number) => TOP + i * SP; // i = 0 (top) .. 4 (bottom)
+const BOTTOM = lineY(4);
+// step 0 = bottom line (E4), 1 = F4, 2 = G4 ... 8 = top line (F5)
+const stepY = (s: number) => BOTTOM - s * (SP / 2);
+const G = 0.04; // glyph scale: 250 font units per staff space -> 10 units
+const glyph = (x: number, y: number) => `translate(${x} ${y}) scale(${G} ${-G})`;
+
+const HEAD_W = 295 * G; // notehead width
+const STEM = 3.5 * SP;
+
+// Melody: each measure is a list of [step, duration] with duration 8 = eighth, 4 = quarter, 2 = half
+const measures: [number, number][][] = [
+  [[4, 8], [5, 8], [6, 8], [4, 8]],
+  [[3, 4], [2, 4]],
+  [[6, 8], [6, 8], [7, 8], [6, 8]],
+  [[4, 4], [3, 8], [4, 8]],
+  [[2, 8], [3, 8], [4, 8], [2, 8]],
+  [[2, 2]],
 ];
-const lineY = (i: number) => 8 + i * 9; // 5 lines, 9px apart, top at 8
-const stepY = (s: number) => lineY(4) - s * 4.5;
+
+const START = 118;
+const END = 992;
+const mWidth = (END - START) / measures.length;
+
+type Note = { x: number; step: number; dur: number; up: boolean };
+type Beam = { x1: number; x2: number; y: number; up: boolean };
+
+const notes: Note[] = [];
+const beams: Beam[] = [];
+const bars: number[] = [];
+
+measures.forEach((m, mi) => {
+  const x0 = START + mi * mWidth;
+  const ticks = m.reduce((a, [, d]) => a + 8 / d, 0); // in eighths
+  let cursor = 0;
+  const placed: Note[] = [];
+  m.forEach(([step, dur]) => {
+    const x = x0 + 14 + (cursor / ticks) * (mWidth - 24);
+    placed.push({ x, step, dur, up: step < 4 });
+    cursor += 8 / dur;
+  });
+  // beam consecutive eighths in pairs; pair shares direction
+  for (let i = 0; i < placed.length - 1; i++) {
+    const a = placed[i];
+    const b = placed[i + 1];
+    if (a.dur === 8 && b.dur === 8 && !(a as any).beamed) {
+      const up = (a.step + b.step) / 2 < 4;
+      a.up = b.up = up;
+      (a as any).beamed = (b as any).beamed = true;
+      const y = up ? Math.min(stepY(a.step), stepY(b.step)) - STEM : Math.max(stepY(a.step), stepY(b.step)) + STEM;
+      beams.push({ x1: up ? a.x + HEAD_W - 0.6 : a.x + 0.6, x2: up ? b.x + HEAD_W - 0.6 : b.x + 0.6, y, up });
+      i++;
+    }
+  }
+  notes.push(...placed);
+  if (mi < measures.length - 1) bars.push(START + (mi + 1) * mWidth);
+});
+
+const beamYFor = (n: Note) => beams.find((b) => Math.abs((n.up ? n.x + HEAD_W - 0.6 : n.x + 0.6) - b.x1) < 0.01 || Math.abs((n.up ? n.x + HEAD_W - 0.6 : n.x + 0.6) - b.x2) < 0.01)?.y;
+
+// ledger lines are not needed: melody stays inside the staff
+const lineColor = '#cbc2b3';
+const inkColor = 'var(--color-ink-light)';
+const noteColor = 'var(--color-clay)';
 ---
 
-<svg class={className} viewBox="0 0 1000 60" preserveAspectRatio="none" width="100%" height="60" aria-hidden="true" focusable="false">
+<svg
+  class:list={['block w-full h-auto', className]}
+  viewBox="0 0 1000 90"
+  preserveAspectRatio="xMidYMid meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- staff lines -->
   {[0, 1, 2, 3, 4].map((i) => (
-    <line x1="0" x2="1000" y1={lineY(i)} y2={lineY(i)} stroke="var(--color-line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+    <line x1="0" x2="1000" y1={lineY(i)} y2={lineY(i)} stroke={lineColor} stroke-width="1" />
+  ))}
+  <!-- opening bar line -->
+  <line x1="0.5" x2="0.5" y1={TOP} y2={BOTTOM} stroke={lineColor} stroke-width="1" />
+
+  <!-- clef, key signature (F#), time signature 2/4 -->
+  <path d={gClef} transform={glyph(10, lineY(3))} fill={inkColor} />
+  <path d={sharp} transform={glyph(48, lineY(0))} fill={inkColor} />
+  <path d={timeSig2} transform={glyph(72, lineY(1))} fill={inkColor} />
+  <path d={timeSig4} transform={glyph(72, lineY(3))} fill={inkColor} />
+
+  <!-- bar lines -->
+  {bars.map((x) => (
+    <line x1={x} x2={x} y1={TOP} y2={BOTTOM} stroke={lineColor} stroke-width="1.2" />
+  ))}
+  <!-- final double bar -->
+  <line x1={END + 1} x2={END + 1} y1={TOP} y2={BOTTOM} stroke={inkColor} stroke-width="1" />
+  <rect x={END + 4} y={TOP} width="3.5" height={BOTTOM - TOP} fill={inkColor} />
+
+  <!-- notes -->
+  {notes.map((n) => {
+    const y = stepY(n.step);
+    const stemX = n.up ? n.x + HEAD_W - 0.6 : n.x + 0.6;
+    const beamY = n.dur === 8 ? beamYFor(n) : undefined;
+    const stemEnd = beamY ?? (n.up ? y - STEM : y + STEM);
+    return (
+      <g>
+        <path d={n.dur === 2 ? noteheadHalf : noteheadBlack} transform={glyph(n.x, y)} fill={noteColor} />
+        <line x1={stemX} x2={stemX} y1={n.up ? y - 1.5 : y + 1.5} y2={stemEnd} stroke={noteColor} stroke-width="1.2" />
+      </g>
+    );
+  })}
+
+  <!-- beams -->
+  {beams.map((b) => (
+    <rect x={Math.min(b.x1, b.x2) - 0.6} y={b.up ? b.y : b.y - 5} width={Math.abs(b.x2 - b.x1) + 1.2} height="5" fill={noteColor} />
   ))}
 </svg>
-<div class:list={['relative -mt-[60px] h-[60px] pointer-events-none', className]} aria-hidden="true">
-  {notes.map(([x, s]) => (
-    <span
-      class="absolute block w-[9px] h-[7px] rounded-[50%] -translate-x-1/2 -translate-y-1/2 -rotate-[20deg]"
-      style={`left: ${x / 10}%; top: ${stepY(s)}px; background-color: var(--color-clay);`}
-    ></span>
-  ))}
-</div>
