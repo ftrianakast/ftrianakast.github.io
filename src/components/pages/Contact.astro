@@ -25,7 +25,7 @@ const lookingFor = ['remote', 'discussions', 'speaking', 'collaborations'];
 
 <BaseLayout title={t(currentLang, 'contact.title')}>
   <PageHeader index="05" eyebrow={t(currentLang, 'nav.contact')} title={t(currentLang, 'contact.heading')} subtitle={t(currentLang, 'contact.subtitle')}>
-    <div class="mt-9 flex flex-wrap gap-3 rise" style="--rise-delay: 240ms;">
+    <div class="mt-9 flex flex-wrap gap-3">
       <a href="mailto:ftrianakast@gmail.com" class="btn-primary px-6 py-3">ftrianakast@gmail.com <span aria-hidden="true">→</span></a>
       <a href={getCvUrl(currentLang)} target="_blank" rel="noopener noreferrer" class="btn-secondary px-6 py-3">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -46,8 +46,8 @@ const lookingFor = ['remote', 'discussions', 'speaking', 'collaborations'];
             href={href}
             target={href && !href.startsWith('mailto') ? '_blank' : undefined}
             rel={href && !href.startsWith('mailto') ? 'noopener me' : undefined}
-            class:list={['reveal block rounded-2xl p-7', href ? 'card-hover' : '']}
-            style={`--reveal-delay: ${i * 80}ms;${href ? '' : ' border: 1px dashed var(--color-gold-faded);'}`}
+            class:list={['block rounded-2xl p-7', href ? 'card-hover' : '']}
+            style={`${href ? '' : ' border: 1px dashed var(--color-gold-faded);'}`}
           >
             <svg class="w-6 h-6 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--color-clay);" aria-hidden="true" set:html={icons[key]} />
             <p class="eyebrow mb-2">{t(currentLang, `contact.methods.${key}.title`)}</p>
@@ -59,16 +59,16 @@ const lookingFor = ['remote', 'discussions', 'speaking', 'collaborations'];
     </div>
   </section>
 
-  <!-- Looking for (jungle) -->
-  <section class="section-jungle">
+  <!-- Looking for -->
+  <section class="section-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24">
-      <h2 class="reveal text-4xl md:text-5xl font-medium mb-14" style="color: #f5efe4;">{t(currentLang, 'contact.lookingFor.title')}</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-px rounded-2xl overflow-hidden" style="background-color: rgba(224, 184, 114, 0.22);">
+      <h2 class="text-4xl md:text-5xl font-medium mb-14" style="color: var(--color-ink);">{t(currentLang, 'contact.lookingFor.title')}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-px rounded-2xl overflow-hidden" style="background-color: var(--color-gold-faded);">
         {lookingFor.map((key, i) => (
-          <div class="reveal p-8 md:p-10" style={`background-color: var(--color-jungle); --reveal-delay: ${(i % 2) * 100}ms;`}>
-            <p class="font-display italic text-4xl font-light mb-5" style="color: #e3a36f;">{String(i + 1).padStart(2, '0')}</p>
-            <h3 class="text-2xl font-medium mb-3" style="color: #f5efe4;">{t(currentLang, `contact.lookingFor.${key}.title`)}</h3>
-            <p class="leading-relaxed" style="color: #cfc8b8;">{t(currentLang, `contact.lookingFor.${key}.description`)}</p>
+          <div class="p-8 md:p-10" style={`background-color: #ffffff;`}>
+            <p class="index-number text-2xl mb-5" style="color: var(--color-clay);">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="text-2xl font-medium mb-3" style="color: var(--color-ink);">{t(currentLang, `contact.lookingFor.${key}.title`)}</h3>
+            <p class="leading-relaxed" style="color: var(--color-ink-light);">{t(currentLang, `contact.lookingFor.${key}.description`)}</p>
           </div>
         ))}
       </div>

@@ -59,19 +59,7 @@
       "title": "Trabajemos Juntos",
       "description": "Estoy abierto a oportunidades remotas construyendo sistemas integrados con IA y escalando arquitecturas distribuidas.",
       "button": "Ponerse en Contacto"
-    },
-    "marquee": [
-      "Sistemas distribuidos",
-      "Gaitas",
-      "LLMs",
-      "Montes de María",
-      "Scala",
-      "Bullerengue",
-      "Microservicios",
-      "Cumbia",
-      "Ingeniería de prompts",
-      "Tambor alegre"
-    ]
+    }
   },
   "about": {
     "title": "Acerca de - Felipe Triana Castañeda",

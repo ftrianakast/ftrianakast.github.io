@@ -11,7 +11,7 @@ const publishedOn = { es: 'Publicado en', en: 'Published on', de: 'Veröffentlic
 
 <BaseLayout title={t(currentLang, 'blog.title')}>
   <PageHeader index="04" eyebrow={t(currentLang, 'nav.blog')} title={t(currentLang, 'blog.heading')} subtitle={t(currentLang, 'blog.subtitle')}>
-    <p class="mt-5 text-sm rise" style="color: var(--color-ink-light); --rise-delay: 220ms;">
+    <p class="mt-5 text-sm" style="color: var(--color-ink-light);">
       {publishedOn} <a href="https://felipetriana.substack.com" target="_blank" rel="noopener noreferrer me" class="link-underline font-medium" style="color: var(--color-gold);">Substack</a>
     </p>
   </PageHeader>
@@ -22,7 +22,7 @@ const publishedOn = { es: 'Publicado en', en: 'Published on', de: 'Veröffentlic
     ) : (
       <ul>
         {posts.map((post, i) => (
-          <li class="reveal" style={i > 0 ? 'border-top: 1px solid var(--color-gold-faded);' : ''}>
+          <li  style={i > 0 ? 'border-top: 1px solid var(--color-gold-faded);' : ''}>
             <a href={post.url} target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-10">
               <p class="md:col-span-3 eyebrow md:pt-3">
                 {post.pubDate.toLocaleDateString(dateLocale[lang], { year: 'numeric', month: 'long', day: 'numeric' })}
