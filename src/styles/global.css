@@ -231,7 +231,7 @@ h2 em,
 .link-arrow:hover,
 .link-underline:hover,
 footer a:hover {
-  color: var(--color-clay) !important;
+  color: #e0a27c !important;
 }
 
 /* Handwritten margin notes, like annotations on a score */
@@ -268,4 +268,14 @@ footer a:hover {
   line-height: 0.8;
   color: var(--color-clay);
   letter-spacing: -0.02em;
+}
+
+/* Footer (dark) */
+.footer-link {
+  color: #d9d3c8;
+  transition: color 0.15s ease;
+}
+
+.footer-link:hover {
+  color: #e0a27c !important;
 }
