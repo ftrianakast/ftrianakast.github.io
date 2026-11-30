@@ -27,26 +27,28 @@ const career = [
 
 <BaseLayout title={t(currentLang, 'home.title')}>
   <!-- Hero -->
-  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-16 md:pt-24 md:pb-24">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-12 md:pt-24 md:pb-24">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10 items-end">
       <div class="md:col-span-8">
-        <p class="label mb-10">{t(currentLang, 'home.hero.eyebrow')}</p>
+        <p class="label mb-8 md:mb-10">{t(currentLang, 'home.hero.eyebrow')}</p>
         <h1 class="text-[3.5rem] sm:text-7xl md:text-[6.5rem] leading-[0.92]" style="color: var(--color-ink);">
           Felipe Triana<br /><em>Castañeda</em>
         </h1>
-        <p class="mt-10 text-lg md:text-xl leading-relaxed max-w-xl muted">
+        <p class="mt-8 md:mt-10 text-lg md:text-xl leading-relaxed max-w-xl muted">
           {t(currentLang, 'home.hero.tagline')}
         </p>
-        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <a href={getLocalizedPath('/work', currentLang)} class="btn-primary px-6 py-3">
+        <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+          <a href={getLocalizedPath('/work', currentLang)} class="btn-primary px-6 py-3 self-start">
             {t(currentLang, 'home.hero.viewWork')} <span aria-hidden="true">→</span>
           </a>
-          <a href={getCvUrl(currentLang)} target="_blank" rel="noopener noreferrer" class="link-arrow text-[0.9375rem]">
-            {t(currentLang, 'home.hero.downloadCV')} <span class="arrow" aria-hidden="true">↓</span>
-          </a>
-          <a href={getLocalizedPath('/contact', currentLang)} class="link-arrow text-[0.9375rem]">
-            {t(currentLang, 'nav.contact')} <span class="arrow" aria-hidden="true">→</span>
-          </a>
+          <div class="flex items-center gap-7">
+            <a href={getCvUrl(currentLang)} target="_blank" rel="noopener noreferrer" class="link-arrow text-[0.9375rem]">
+              {t(currentLang, 'home.hero.downloadCV')} <span class="arrow" aria-hidden="true">↓</span>
+            </a>
+            <a href={getLocalizedPath('/contact', currentLang)} class="link-arrow text-[0.9375rem]">
+              {t(currentLang, 'nav.contact')} <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -58,9 +60,9 @@ const career = [
           sizes="(min-width: 768px) 320px, 70vw"
           loading="eager"
           fetchpriority="high"
-          class="sketch-fused w-3/4 md:w-full max-w-xs mx-auto h-auto"
+          class="sketch-fused w-1/2 sm:w-2/5 md:w-full max-w-xs md:mx-auto h-auto"
         />
-        <figcaption class="note -mt-2 text-center">↖ {t(currentLang, 'home.hero.caption')}</figcaption>
+        <figcaption class="note -mt-1 text-[0.95rem] md:text-center">↖ {t(currentLang, 'home.hero.caption')}</figcaption>
       </figure>
     </div>
   </section>
@@ -82,10 +84,10 @@ const career = [
     <ul>
       {career.map(({ years, company, role }, i) => (
         <li style={i > 0 ? 'border-top: 1px solid var(--color-line);' : ''}>
-          <a href={getLocalizedPath('/work', currentLang)} class="career-row grid grid-cols-12 gap-4 py-4 items-baseline">
-            <span class="col-span-4 sm:col-span-3 text-sm tabular-nums muted">{years}</span>
-            <span class="career-company col-span-8 sm:col-span-3 font-display text-xl" style="color: var(--color-ink);">{company}</span>
-            <span class="col-span-12 sm:col-span-6 text-sm muted">{t(currentLang, role)}</span>
+          <a href={getLocalizedPath('/work', currentLang)} class="career-row grid grid-cols-[6.5rem_1fr] sm:grid-cols-12 gap-x-4 gap-y-1 py-4 items-baseline">
+            <span class="sm:col-span-3 text-sm tabular-nums muted">{years}</span>
+            <span class="career-company sm:col-span-3 font-display text-xl" style="color: var(--color-ink);">{company}</span>
+            <span class="col-start-2 sm:col-start-auto sm:col-span-6 text-sm muted">{t(currentLang, role)}</span>
           </a>
         </li>
       ))}

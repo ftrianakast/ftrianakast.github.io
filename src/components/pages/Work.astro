@@ -28,8 +28,8 @@ const skills = ['ai', 'languages', 'frameworks', 'apis', 'databases', 'infrastru
 
   {roles.map(({ key, tags }, i) => (
     <Row index={String(i + 1).padStart(2, '0')} label={t(currentLang, `work.${key}.dates`)}>
-      <h2 class="text-3xl md:text-4xl mb-2" style="color: var(--color-ink);">{t(currentLang, `work.${key}.title`)}</h2>
-      <p class="text-sm muted mb-8">{t(currentLang, `work.${key}.company`)}</p>
+      <h2 class="text-[1.75rem] md:text-4xl leading-tight mb-2" style="color: var(--color-ink);">{t(currentLang, `work.${key}.title`)}</h2>
+      <p class="text-sm muted mb-6 md:mb-8">{t(currentLang, `work.${key}.company`)}</p>
       <ul class="dash-list space-y-3 max-w-3xl muted">
         {t(currentLang, `work.${key}.responsibilities`).map((item: string) => (
           <li class="leading-relaxed">{item}</li>
