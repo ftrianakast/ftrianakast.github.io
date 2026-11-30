@@ -1,132 +1,100 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Row from '../ui/Row.astro';
 import { t, getLangFromUrl, getLocalizedPath, getCvUrl } from '../../i18n';
 import cumbeSketch from '../../assets/cumbe-sketch.png';
 
 const currentLang = getLangFromUrl(Astro.url);
 
-const highlights = [
-  { key: 'engineering', num: '01' },
-  { key: 'ai', num: '02' },
-  { key: 'music', num: '03' },
-];
+const highlights = ['engineering', 'ai', 'music'];
 
-const companies = ['eBay', 'Zalando', 'Prodigious', 'Aentropico'];
+// Career at a glance
+const career = [
+  { years: '2022 —', company: 'eBay', role: 'work.ebayStaff.title' },
+  { years: '2018 — 2022', company: 'eBay', role: 'work.ebaySenior.title' },
+  { years: '2017 — 2018', company: 'Zalando', role: 'work.zalando.title' },
+  { years: '2015 — 2017', company: 'Prodigious', role: 'work.prodigious.title' },
+  { years: '2013 — 2014', company: 'Aentropico', role: 'work.aentropico.title' },
+];
 ---
 
 <BaseLayout title={t(currentLang, 'home.title')}>
   <!-- Hero -->
-  <section class="relative overflow-hidden">
-
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-20 md:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-        <div class="lg:col-span-7">
-          <p class="eyebrow mb-7">{t(currentLang, 'home.hero.eyebrow')}</p>
-          <h1 class="text-[3.4rem] sm:text-7xl md:text-[5.5rem] font-medium leading-[0.95] mb-8" style="color: var(--color-ink);">
-            Felipe Triana <em>Castañeda</em>
-          </h1>
-          <p class="text-lg md:text-xl leading-relaxed max-w-xl mb-10" style="color: var(--color-ink-light);">
-            {t(currentLang, 'home.hero.tagline')}
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 mb-10">
-            <a href={getLocalizedPath('/work', currentLang)} class="btn-primary px-6 py-3">
-              {t(currentLang, 'home.hero.viewWork')}
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href={getCvUrl(currentLang)} target="_blank" rel="noopener noreferrer" class="btn-secondary px-6 py-3">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>
-              </svg>
-              {t(currentLang, 'home.hero.downloadCV')}
-            </a>
-            <a href={getLocalizedPath('/contact', currentLang)} class="link-underline text-sm font-medium ml-2" style="color: var(--color-ink-light);">
-              {t(currentLang, 'home.hero.contactLink')}
-            </a>
-          </div>
-
-          <div class="flex items-center gap-5" style="color: var(--color-ink-light);">
-            <a href="https://github.com/ftrianakast" target="_blank" rel="noopener me" class="social-icon" aria-label="GitHub">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/in/ftrianakast" target="_blank" rel="noopener me" class="social-icon" aria-label="LinkedIn">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-            </a>
-            <a href="mailto:ftrianakast@gmail.com" class="social-icon" aria-label="Email">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-            </a>
-          </div>
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-16 md:pt-24 md:pb-24">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
+      <div class="md:col-span-8">
+        <p class="label mb-10">{t(currentLang, 'home.hero.eyebrow')}</p>
+        <h1 class="text-[3.5rem] sm:text-7xl md:text-[6.5rem] leading-[0.92]" style="color: var(--color-ink);">
+          Felipe Triana<br /><em>Castañeda</em>
+        </h1>
+        <p class="mt-10 text-lg md:text-xl leading-relaxed max-w-xl muted">
+          {t(currentLang, 'home.hero.tagline')}
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href={getLocalizedPath('/work', currentLang)} class="btn-primary px-6 py-3">
+            {t(currentLang, 'home.hero.viewWork')} <span aria-hidden="true">→</span>
+          </a>
+          <a href={getCvUrl(currentLang)} target="_blank" rel="noopener noreferrer" class="link-arrow text-[0.9375rem]">
+            {t(currentLang, 'home.hero.downloadCV')} <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href={getLocalizedPath('/contact', currentLang)} class="link-arrow text-[0.9375rem]">
+            {t(currentLang, 'nav.contact')} <span class="arrow" aria-hidden="true">→</span>
+          </a>
         </div>
-
-        <figure class="lg:col-span-5">
-          <Image
-            src={cumbeSketch}
-            alt={t(currentLang, 'home.hero.imageAlt')}
-            widths={[480, 720, 960]}
-            sizes="(min-width: 1024px) 420px, 100vw"
-            loading="eager"
-            fetchpriority="high"
-            class="sketch-fused w-full max-w-md mx-auto h-auto"
-          />
-          <figcaption class="mt-2 text-xs text-center" style="color: var(--color-ink-light);">
-            {t(currentLang, 'home.hero.caption')}
-          </figcaption>
-        </figure>
       </div>
-    </div>
-  </section>
 
-  <!-- Credibility strip -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="flex flex-wrap items-center gap-x-10 gap-y-3">
-      <span class="eyebrow" style="color: var(--color-ink-light);">{t(currentLang, 'home.hero.previously')}</span>
-      {companies.map((c) => (
-        <span class="font-display text-2xl" style="color: var(--color-ink);">{c}</span>
-      ))}
+      <figure class="md:col-span-4">
+        <Image
+          src={cumbeSketch}
+          alt={t(currentLang, 'home.hero.imageAlt')}
+          widths={[360, 540, 720]}
+          sizes="(min-width: 768px) 320px, 70vw"
+          loading="eager"
+          fetchpriority="high"
+          class="sketch-fused w-3/4 md:w-full max-w-xs mx-auto h-auto"
+        />
+        <figcaption class="mt-1 text-xs text-center muted">{t(currentLang, 'home.hero.caption')}</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- What I do -->
-  <section class="section-sand relative overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
-      <h2 class="text-4xl md:text-5xl font-medium mb-14" style="color: var(--color-ink);">
-        {t(currentLang, 'home.highlights.title')}
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-px rounded-2xl overflow-hidden" style="background-color: var(--color-gold-faded);">
-        {highlights.map(({ key, num }, i) => (
-          <article class="p-8 md:p-10 transition-colors hover:border-[--color-gold]" style={`background-color: #ffffff;`}>
-            <p class="index-number text-2xl mb-6" style="color: var(--color-clay);">{num}</p>
-            <h3 class="text-2xl font-medium mb-4" style="color: var(--color-ink);">{t(currentLang, `home.highlights.${key}.title`)}</h3>
-            <p class="leading-relaxed" style="color: var(--color-ink-light);">{t(currentLang, `home.highlights.${key}.description`)}</p>
-          </article>
-        ))}
-      </div>
+  <Row label={t(currentLang, 'home.highlights.title')}>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      {highlights.map((key, i) => (
+        <div>
+          <p class="text-xs tabular-nums muted mb-4">0{i + 1}</p>
+          <h3 class="text-2xl mb-3" style="color: var(--color-ink);">{t(currentLang, `home.highlights.${key}.title`)}</h3>
+          <p class="leading-relaxed text-[0.95rem] muted">{t(currentLang, `home.highlights.${key}.description`)}</p>
+        </div>
+      ))}
     </div>
-  </section>
+  </Row>
 
-  <!-- CTA -->
-  <section class="relative overflow-hidden">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 text-center">
-      <h2 class="text-4xl md:text-6xl font-medium leading-tight mb-6" style="color: var(--color-ink);">
-        {t(currentLang, 'home.cta.title')}
-      </h2>
-      <p class="text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto" style="color: var(--color-ink-light);">
-        {t(currentLang, 'home.cta.description')}
-      </p>
-      <div >
-        <a href={getLocalizedPath('/contact', currentLang)} class="btn-primary px-8 py-3.5 text-lg">
-          {t(currentLang, 'home.cta.button')}
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- Career -->
+  <Row label={t(currentLang, 'nav.work')}>
+    <ul>
+      {career.map(({ years, company, role }, i) => (
+        <li class="grid grid-cols-12 gap-4 py-4 items-baseline" style={i > 0 ? 'border-top: 1px solid var(--color-line);' : ''}>
+          <span class="col-span-4 sm:col-span-3 text-sm tabular-nums muted">{years}</span>
+          <span class="col-span-8 sm:col-span-3 font-display text-xl" style="color: var(--color-ink);">{company}</span>
+          <span class="col-span-12 sm:col-span-6 text-sm muted">{t(currentLang, role)}</span>
+        </li>
+      ))}
+    </ul>
+    <a href={getLocalizedPath('/work', currentLang)} class="link-arrow text-sm mt-8">
+      {t(currentLang, 'home.hero.viewWork')} <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </Row>
+
+  <!-- Contact -->
+  <Row label={t(currentLang, 'nav.contact')}>
+    <p class="font-display text-3xl md:text-5xl leading-tight max-w-3xl" style="color: var(--color-ink);">
+      {t(currentLang, 'home.cta.description')}
+    </p>
+    <a href="mailto:ftrianakast@gmail.com" class="inline-block mt-8 font-display text-2xl md:text-3xl link-underline" style="color: var(--color-ink);">
+      ftrianakast@gmail.com
+    </a>
+  </Row>
 </BaseLayout>

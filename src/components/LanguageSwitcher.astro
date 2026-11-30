@@ -11,18 +11,18 @@ const currentPath = Astro.url.pathname.replace(new RegExp(`^/(${Object.keys(lang
       <a
         href={getLocalizedPath(currentPath, lang)}
         class:list={[
-          'lang-link font-display text-sm transition-all',
+          'lang-link text-xs font-medium tracking-wider transition-all',
           currentLang === lang ? 'active' : ''
         ]}
         data-lang={lang}
         style={currentLang === lang
-          ? 'color: var(--color-gold); border-bottom: 2px solid var(--color-gold); font-weight: 600;'
+          ? 'color: var(--color-ink); border-bottom: 1px solid var(--color-ink);'
           : 'color: var(--color-ink-light);'}
       >
         {lang.toUpperCase()}
       </a>
       {index < Object.keys(languages).length - 1 && (
-        <span style="color: var(--color-ink-light);">|</span>
+        <span style="color: var(--color-line);">/</span>
       )}
     </>
   ))}
@@ -35,8 +35,8 @@ const currentPath = Astro.url.pathname.replace(new RegExp(`^/(${Object.keys(lang
   }
 
   .lang-link:not(.active):hover {
-    color: var(--color-gold) !important;
-    border-bottom: 2px solid var(--color-gold);
+    color: var(--color-ink) !important;
+    border-bottom: 1px solid var(--color-ink);
   }
 </style>
 

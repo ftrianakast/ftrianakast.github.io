@@ -3,7 +3,6 @@ import '../styles/global.css';
 import { t, getLangFromUrl, getLocalizedPath, languages, defaultLang } from '../i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import LanguagePersistence from '../components/LanguagePersistence.astro';
-import Pattern from '../components/ui/Pattern.astro';
 
 interface Props {
   title: string;
@@ -106,7 +105,7 @@ const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.s
   <meta name="description" content={description}>
   <meta name="author" content="Felipe Triana Castañeda">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#f7f2e9">
+  <meta name="theme-color" content="#faf8f4">
   <meta name="generator" content={Astro.generator}>
 
   <link rel="canonical" href={canonicalUrl}>
@@ -148,24 +147,25 @@ const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.s
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full btn-primary">Skip to content</a>
   <LanguagePersistence />
   <nav class="fixed top-0 w-full nav-surface z-50" aria-label="Main">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="flex justify-between items-center h-16">
         <div class="flex items-center gap-6">
-          <a href={getLocalizedPath('/', currentLang)} class="font-signature text-2xl" style="color: var(--color-ink);" aria-label="Felipe Triana Castañeda">
-            FT
+          <a href={getLocalizedPath('/', currentLang)} class="flex items-center gap-3" style="color: var(--color-ink);" aria-label="Felipe Triana Castañeda">
+            <span class="font-signature text-2xl leading-none">FT</span>
+            <span class="hidden sm:inline text-sm font-medium tracking-tight">Felipe Triana</span>
           </a>
           <div class="hidden md:block">
             <LanguageSwitcher />
           </div>
         </div>
 
-        <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <div class="hidden md:flex items-center gap-7 text-sm">
           {navItems.map(({ path, key }) => (
             <a
               href={getLocalizedPath(path, currentLang)}
               aria-current={isActive(path) ? 'page' : undefined}
               style={`color: ${isActive(path) ? 'var(--color-ink)' : 'var(--color-ink-light)'};`}
-              class:list={['link-underline', isActive(path) && 'font-semibold']}
+              class:list={[isActive(path) && 'font-medium']}
             >{t(currentLang, key)}</a>
           ))}
         </div>
@@ -199,37 +199,30 @@ const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.s
     <slot />
   </main>
 
-  <Pattern height={8} class="block" />
-  <footer class="on-dark" style="background-color: var(--color-ink); color: #d6d3d1;">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-        <div>
-          <p class="font-display text-2xl mb-3" style="color: #fafaf9;">Felipe Triana <em class="accent-italic">Castañeda</em></p>
-          <p class="text-sm">{t(currentLang, 'footer.subtitle')}</p>
-          <p class="text-sm">{t(currentLang, 'footer.location')}</p>
+  <footer class="mt-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 py-14 text-sm" style="border-top: 1px solid var(--color-line);">
+        <div class="md:col-span-3">
+          <span class="font-signature text-2xl leading-none" style="color: var(--color-ink);">FT</span>
         </div>
-        <div>
-          <p class="eyebrow mb-4">{t(currentLang, 'footer.quickLinks')}</p>
-          <div class="flex flex-col space-y-2 text-sm">
-            <a href={getLocalizedPath('/about', currentLang)} class="hover:text-[--color-gold]">{t(currentLang, 'nav.about')}</a>
-            <a href={getLocalizedPath('/work', currentLang)} class="hover:text-[--color-gold]">{t(currentLang, 'nav.work')}</a>
-            <a href={getLocalizedPath('/music', currentLang)} class="hover:text-[--color-gold]">{t(currentLang, 'nav.music')}</a>
-            <a href={getLocalizedPath('/blog', currentLang)} class="hover:text-[--color-gold]">{t(currentLang, 'nav.blog')}</a>
-          </div>
+        <div class="md:col-span-3">
+          <p style="color: var(--color-ink);">Felipe Triana Castañeda</p>
+          <p class="muted">{t(currentLang, 'footer.subtitle')}</p>
+          <p class="muted">{t(currentLang, 'footer.location')}</p>
         </div>
-        <div>
-          <p class="eyebrow mb-4">{t(currentLang, 'footer.connect')}</p>
-          <div class="flex flex-col space-y-2 text-sm">
-            <a href="https://github.com/ftrianakast" target="_blank" rel="noopener me" class="hover:text-[--color-gold]">GitHub</a>
-            <a href="https://www.linkedin.com/in/ftrianakast" target="_blank" rel="noopener me" class="hover:text-[--color-gold]">LinkedIn</a>
-            <a href="https://felipetriana.substack.com" target="_blank" rel="noopener me" class="hover:text-[--color-gold]">Substack</a>
-            <a href="mailto:ftrianakast@gmail.com" class="hover:text-[--color-gold]">Email</a>
-          </div>
+        <div class="md:col-span-3 flex flex-col gap-1.5">
+          {navItems.slice(1).map(({ path, key }) => (
+            <a href={getLocalizedPath(path, currentLang)} class="muted hover:text-[--color-ink] w-fit">{t(currentLang, key)}</a>
+          ))}
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-1.5">
+          <a href="https://github.com/ftrianakast" target="_blank" rel="noopener me" class="muted hover:text-[--color-ink] w-fit">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/ftrianakast" target="_blank" rel="noopener me" class="muted hover:text-[--color-ink] w-fit">LinkedIn ↗</a>
+          <a href="https://felipetriana.substack.com" target="_blank" rel="noopener me" class="muted hover:text-[--color-ink] w-fit">Substack ↗</a>
+          <a href="mailto:ftrianakast@gmail.com" class="muted hover:text-[--color-ink] w-fit">Email</a>
         </div>
       </div>
-      <div class="mt-12 pt-6 text-xs" style="border-top: 1px solid rgba(250, 250, 249, 0.12); color: #a8a29e;">
-        <p>&copy; {new Date().getFullYear()} Felipe Triana Castañeda · Berlin</p>
-      </div>
+      <p class="pb-10 text-xs muted">&copy; {new Date().getFullYear()} Felipe Triana Castañeda</p>
     </div>
   </footer>
 
