@@ -59,7 +59,19 @@
       "title": "Lass uns zusammenarbeiten",
       "description": "Ich bin offen für Remote-Möglichkeiten beim Aufbau KI-integrierter Systeme und der Skalierung verteilter Architekturen.",
       "button": "Kontakt aufnehmen"
-    }
+    },
+    "marquee": [
+      "Verteilte Systeme",
+      "Gaitas",
+      "LLMs",
+      "Montes de María",
+      "Scala",
+      "Bullerengue",
+      "Microservices",
+      "Cumbia",
+      "Prompt Engineering",
+      "Tambor alegre"
+    ]
   },
   "about": {
     "title": "Über mich - Felipe Triana Castañeda",

@@ -1,0 +1,33 @@
+---
+import Pattern from './Pattern.astro';
+
+interface Props {
+  index: string;
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  subtitle?: string;
+}
+
+const { index, eyebrow, title, accent, subtitle } = Astro.props;
+---
+
+<header class="relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 md:pt-24 md:pb-20">
+    <div class="flex items-baseline gap-4 mb-6 rise">
+      <span class="index-number text-2xl">{index}</span>
+      <span class="h-px w-10" style="background-color: var(--color-gold-faded);"></span>
+      <span class="eyebrow">{eyebrow}</span>
+    </div>
+    <h1 class="text-5xl sm:text-6xl md:text-7xl font-medium leading-[1.02] max-w-4xl rise" style="color: var(--color-ink); --rise-delay: 80ms;">
+      {title}{accent && <> <em>{accent}</em></>}
+    </h1>
+    {subtitle && (
+      <p class="mt-6 text-lg md:text-xl leading-relaxed max-w-2xl rise" style="color: var(--color-ink-light); --rise-delay: 160ms;">
+        {subtitle}
+      </p>
+    )}
+    <slot />
+  </div>
+  <Pattern height={14} class="block opacity-90" />
+</header>
