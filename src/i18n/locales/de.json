@@ -1,6 +1,14 @@
 {
   "meta": {
-    "defaultDescription": "Staff Software Engineer, KI-Enthusiast und kolumbianischer Musiker in Berlin"
+    "defaultDescription": "Staff Software Engineer, KI-Enthusiast und kolumbianischer Musiker in Berlin",
+    "pages": {
+      "home": "Felipe Triana Castañeda: Staff Software Engineer bei eBay in Berlin. Verteilte Systeme, LLM-Anwendungen und traditionelle kolumbianische Gaita-Musik mit Cumbé.",
+      "about": "Über Felipe Triana Castañeda: kolumbianischer Softwareingenieur in Berlin, 12+ Jahre verteilte Systeme (eBay, Zalando) und Gründer des Gaita-Ensembles Cumbé.",
+      "work": "Berufserfahrung von Felipe Triana Castañeda: Staff Software Engineer bei eBay, Zalando u. a. Java, Scala, Microservices, verteilte Systeme und KI-Integration.",
+      "music": "Cumbé, ein Berliner Ensemble für traditionelle Gaita-Musik aus den Montes de María (Kolumbien), gegründet von Felipe Triana Castañeda.",
+      "blog": "Texte von Felipe Triana Castañeda über traditionelle kolumbianische Musik, Technologie und KI, veröffentlicht auf Substack.",
+      "contact": "Kontakt zu Felipe Triana Castañeda: Softwareentwicklung, KI, Cumbé-Konzerte oder musikalische Kooperationen in Berlin."
+    }
   },
   "nav": {
     "home": "Startseite",
@@ -25,7 +33,12 @@
       "tagline": "Verteilte Systeme mit KI entwickeln · Kolumbianische Musik spielen · In Berlin ansässig",
       "viewWork": "Meine Arbeit ansehen",
       "getInTouch": "Kontakt aufnehmen",
-      "downloadCV": "Lebenslauf herunterladen"
+      "downloadCV": "Lebenslauf herunterladen",
+      "eyebrow": "Staff Software Engineer · eBay · Berlin",
+      "previously": "Stationen",
+      "imageAlt": "Zeichnung von Cumbé, Felipes Gaita-Ensemble in Berlin",
+      "caption": "Cumbé · Gaita-Musik aus den Montes de María in Berlin",
+      "contactLink": "oder schreib mir"
     },
     "highlights": {
       "title": "Was ich mache",

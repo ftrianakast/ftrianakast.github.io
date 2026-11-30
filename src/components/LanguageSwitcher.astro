@@ -11,7 +11,7 @@ const currentPath = Astro.url.pathname.replace(new RegExp(`^/(${Object.keys(lang
       <a
         href={getLocalizedPath(currentPath, lang)}
         class:list={[
-          'lang-link font-macondo text-sm transition-all',
+          'lang-link font-display text-sm transition-all',
           currentLang === lang ? 'active' : ''
         ]}
         data-lang={lang}
