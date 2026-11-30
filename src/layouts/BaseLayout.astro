@@ -199,7 +199,7 @@ const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.s
     <slot />
   </main>
 
-  <Pattern height={14} class="block" />
+  <Pattern height={8} class="block" />
   <footer class="on-dark" style="background-color: var(--color-ink); color: #d6d3d1;">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -234,22 +234,6 @@ const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.s
   </footer>
 
   <script>
-    // Scroll reveal
-    const revealEls = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      revealEls.forEach((el) => io.observe(el));
-    } else {
-      revealEls.forEach((el) => el.classList.add('is-visible'));
-    }
-
     // Mobile menu toggle
     const button = document.getElementById('mobile-menu-button');
     const menu = document.getElementById('mobile-menu');

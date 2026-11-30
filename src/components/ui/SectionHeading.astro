@@ -9,7 +9,7 @@ interface Props {
 const { index, title, accent, class: className = '' } = Astro.props;
 ---
 
-<div class:list={['reveal flex items-baseline gap-4 mb-10', className]}>
+<div class:list={['flex items-baseline gap-4 mb-10', className]}>
   {index && <span class="index-number text-3xl md:text-4xl">{index}</span>}
   <h2 class="text-3xl md:text-4xl font-medium leading-tight">
     {title}{accent && <> <em>{accent}</em></>}

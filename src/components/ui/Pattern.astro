@@ -12,7 +12,7 @@ interface Props {
 const { height = 28, class: className = '', variant = 'light' } = Astro.props;
 const id = `weave-${Math.random().toString(36).slice(2, 8)}`;
 const c1 = 'var(--color-clay)';
-const c2 = variant === 'dark' ? '#e0b872' : 'var(--color-ink)';
+const c2 = variant === 'dark' ? 'var(--color-gold)' : 'var(--color-ink)';
 const c3 = variant === 'dark' ? 'rgba(255,255,255,0.85)' : 'var(--color-gold)';
 ---
 

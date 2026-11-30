@@ -59,19 +59,7 @@
       "title": "Let's Work Together",
       "description": "I'm open to remote opportunities building AI-integrated systems and scaling distributed architectures.",
       "button": "Get In Touch"
-    },
-    "marquee": [
-      "Distributed systems",
-      "Gaitas",
-      "LLMs",
-      "Montes de María",
-      "Scala",
-      "Bullerengue",
-      "Microservices",
-      "Cumbia",
-      "Prompt engineering",
-      "Tambor alegre"
-    ]
+    }
   },
   "about": {
     "title": "About - Felipe Triana Castañeda",
