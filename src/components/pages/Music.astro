@@ -2,13 +2,12 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../ui/PageHeader.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
+import Row from '../ui/Row.astro';
 import { t, getLangFromUrl, getLocalizedPath } from '../../i18n';
 import cumbeSketch from '../../assets/cumbe-sketch.png';
 import { posts, type Lang } from '../../data/posts';
 
 const currentLang = getLangFromUrl(Astro.url);
-
 const lang = currentLang as Lang;
 const copy = {
   es: { fromBlog: 'Del blog', instruments: 'Instrumentos y estudio' },
@@ -23,46 +22,38 @@ const instruments = ['gaita', 'percussion', 'bandola', 'harmony'];
 <BaseLayout title={t(currentLang, 'music.title')}>
   <PageHeader index="03" eyebrow={t(currentLang, 'nav.music')} title={t(currentLang, 'music.heading')} subtitle={t(currentLang, 'music.subtitle')} />
 
-  <!-- Cumbé feature -->
-  <section class="section-sand overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
-      <div class="lg:col-span-7">
-        <p class="eyebrow mb-5">{t(currentLang, 'music.cumbe.subtitle')}</p>
-        <h2 class="font-display text-6xl md:text-7xl font-medium mb-8" style="color: var(--color-clay);">{t(currentLang, 'music.cumbe.title')}</h2>
-        <p class="text-lg leading-relaxed mb-10" style="color: var(--color-ink-light);">{t(currentLang, 'music.cumbe.description')}</p>
-
-        <a href={post.url} target="_blank" rel="noopener noreferrer" class="group block rounded-2xl p-6 transition-colors hover:border-[--color-gold]" style="border: 1px solid var(--color-gold-faded);">
-          <p class="eyebrow mb-2">{copy.fromBlog}</p>
-          <p class="font-display text-xl mb-2" style="color: var(--color-ink);">{post.title[lang]}</p>
-          <p class="text-sm leading-relaxed" style="color: var(--color-ink-light);">{post.description[lang]} <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></p>
+  <Row index="01" label="Cumbé">
+    <div class="grid grid-cols-1 lg:grid-cols-9 gap-10 items-center">
+      <div class="lg:col-span-5">
+        <p class="text-sm muted mb-6">{t(currentLang, 'music.cumbe.subtitle')}</p>
+        <p class="font-display text-2xl md:text-[1.75rem] leading-snug" style="color: var(--color-ink);">{t(currentLang, 'music.cumbe.description')}</p>
+        <a href={post.url} target="_blank" rel="noopener noreferrer" class="group block mt-10 pt-6" style="border-top: 1px solid var(--color-line);">
+          <p class="label mb-2">{copy.fromBlog}</p>
+          <p class="font-display text-xl" style="color: var(--color-ink);">
+            {post.title[lang]} <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+          </p>
         </a>
       </div>
-      <div class="lg:col-span-5">
-        <Image src={cumbeSketch} alt="Cumbé" widths={[480, 720]} sizes="(min-width: 1024px) 420px, 100vw" class="sketch-fused w-full max-w-md mx-auto h-auto" />
+      <div class="lg:col-span-4">
+        <Image src={cumbeSketch} alt="Cumbé" widths={[360, 540, 720]} sizes="(min-width: 1024px) 340px, 70vw" class="sketch-fused w-3/4 lg:w-full max-w-xs mx-auto h-auto" />
       </div>
     </div>
-  </section>
+  </Row>
 
-  <!-- Instruments -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24">
-    <SectionHeading title={copy.instruments} />
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {instruments.map((key, i) => (
-        <article class="card-hover rounded-2xl p-8" style={``}>
-          <p class="index-number text-3xl mb-5">{String(i + 1).padStart(2, '0')}</p>
-          <h3 class="text-2xl font-medium mb-3" style="color: var(--color-ink);">{t(currentLang, `music.instruments.${key}.title`)}</h3>
-          <p class="leading-relaxed" style="color: var(--color-ink-light);">{t(currentLang, `music.instruments.${key}.description`)}</p>
-        </article>
+  <Row index="02" label={copy.instruments}>
+    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 max-w-3xl">
+      {instruments.map((key) => (
+        <div>
+          <dt class="font-display text-2xl mb-2" style="color: var(--color-ink);">{t(currentLang, `music.instruments.${key}.title`)}</dt>
+          <dd class="text-[0.95rem] leading-relaxed muted">{t(currentLang, `music.instruments.${key}.description`)}</dd>
+        </div>
       ))}
-    </div>
-  </section>
+    </dl>
+  </Row>
 
-  <!-- CTA -->
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 md:pb-32 text-center">
-    <h2 class="text-3xl md:text-5xl font-medium leading-tight mb-5" style="color: var(--color-ink);">{t(currentLang, 'music.cta.title')}</h2>
-    <p class="text-lg leading-relaxed mb-9 max-w-2xl mx-auto" style="color: var(--color-ink-light);">{t(currentLang, 'music.cta.description')}</p>
-    <div >
-      <a href={getLocalizedPath('/contact', currentLang)} class="btn-primary px-8 py-3.5">{t(currentLang, 'music.cta.button')} <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  <Row index="03" label={t(currentLang, 'nav.contact')}>
+    <p class="font-display text-3xl md:text-4xl leading-tight max-w-3xl mb-4" style="color: var(--color-ink);">{t(currentLang, 'music.cta.title')}</p>
+    <p class="max-w-2xl leading-relaxed muted mb-8">{t(currentLang, 'music.cta.description')}</p>
+    <a href={getLocalizedPath('/contact', currentLang)} class="link-arrow">{t(currentLang, 'music.cta.button')} <span class="arrow" aria-hidden="true">→</span></a>
+  </Row>
 </BaseLayout>

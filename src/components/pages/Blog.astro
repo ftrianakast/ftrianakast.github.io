@@ -1,46 +1,34 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../ui/PageHeader.astro';
+import Row from '../ui/Row.astro';
 import { t, getLangFromUrl } from '../../i18n';
 import { posts, dateLocale, type Lang } from '../../data/posts';
 
 const currentLang = getLangFromUrl(Astro.url);
 const lang = currentLang as Lang;
 const publishedOn = { es: 'Publicado en', en: 'Published on', de: 'Veröffentlicht auf' }[lang];
+const fmt = (d: Date) => d.toLocaleDateString(dateLocale[lang], { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
 <BaseLayout title={t(currentLang, 'blog.title')}>
   <PageHeader index="04" eyebrow={t(currentLang, 'nav.blog')} title={t(currentLang, 'blog.heading')} subtitle={t(currentLang, 'blog.subtitle')}>
-    <p class="mt-5 text-sm" style="color: var(--color-ink-light);">
-      {publishedOn} <a href="https://felipetriana.substack.com" target="_blank" rel="noopener noreferrer me" class="link-underline font-medium" style="color: var(--color-gold);">Substack</a>
+    <p class="mt-6 text-sm muted">
+      {publishedOn} <a href="https://felipetriana.substack.com" target="_blank" rel="noopener noreferrer me" class="link-underline" style="color: var(--color-ink);">Substack ↗</a>
     </p>
   </PageHeader>
 
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-    {posts.length === 0 ? (
-      <p style="color: var(--color-ink-light);">{t(currentLang, 'blog.noPosts')}</p>
-    ) : (
-      <ul>
-        {posts.map((post, i) => (
-          <li  style={i > 0 ? 'border-top: 1px solid var(--color-gold-faded);' : ''}>
-            <a href={post.url} target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-10">
-              <p class="md:col-span-3 eyebrow md:pt-3">
-                {post.pubDate.toLocaleDateString(dateLocale[lang], { year: 'numeric', month: 'long', day: 'numeric' })}
-              </p>
-              <div class="md:col-span-9">
-                <h2 class="text-3xl md:text-4xl font-medium mb-4 transition-colors group-hover:text-[--color-clay]" style="color: var(--color-ink);">
-                  {post.title[lang]}
-                </h2>
-                <p class="text-lg leading-relaxed mb-5 max-w-2xl" style="color: var(--color-ink-light);">{post.description[lang]}</p>
-                <span class="inline-flex items-center gap-2 text-sm font-medium" style="color: var(--color-gold);">
-                  {t(currentLang, 'blog.readMore')}
-                  <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-                </span>
-              </div>
-            </a>
-          </li>
-        ))}
-      </ul>
-    )}
-  </section>
+  {posts.length === 0 ? (
+    <Row><p class="muted">{t(currentLang, 'blog.noPosts')}</p></Row>
+  ) : (
+    posts.map((post) => (
+      <Row label={fmt(post.pubDate)}>
+        <a href={post.url} target="_blank" rel="noopener noreferrer" class="group block max-w-3xl">
+          <h2 class="text-3xl md:text-4xl mb-4 transition-opacity group-hover:opacity-70" style="color: var(--color-ink);">{post.title[lang]}</h2>
+          <p class="text-lg leading-relaxed muted mb-6">{post.description[lang]}</p>
+          <span class="link-arrow text-sm">{t(currentLang, 'blog.readMore')} <span class="arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </Row>
+    ))
+  )}
 </BaseLayout>

@@ -1,71 +1,57 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../ui/PageHeader.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
+import Row from '../ui/Row.astro';
 import { splitTitle } from '../ui/splitTitle';
-import { t, getLangFromUrl, getLocalizedPath } from '../../i18n';
+import { t, getLangFromUrl } from '../../i18n';
 
 const currentLang = getLangFromUrl(Astro.url);
 const heading = splitTitle(t(currentLang, 'about.heading'));
 const values = ['learning', 'scale', 'ai', 'bridges', 'excellence'];
 const currently = ['ebay', 'llm', 'music', 'german', 'reading'];
+
+// "<strong>Title</strong> - text" -> { title, text }
+const splitValue = (html: string) => {
+  const m = html.match(/<strong>(.*?)<\/strong>\s*-?\s*(.*)/);
+  return m ? { title: m[1], text: m[2] } : { title: '', text: html };
+};
 ---
 
 <BaseLayout title={t(currentLang, 'about.title')}>
   <PageHeader index="01" eyebrow={t(currentLang, 'nav.about')} title={heading.title} accent={heading.accent} />
 
-  <!-- Journey -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-      <div class="lg:col-span-4">
-        <SectionHeading title={t(currentLang, 'about.journey.title')} class="lg:sticky lg:top-28" />
-      </div>
-      <div class="lg:col-span-8 prose-body">
-        <p class="drop-cap" set:html={t(currentLang, 'about.journey.p1')} />
-        <p set:html={t(currentLang, 'about.journey.p2')} />
-        <p set:html={t(currentLang, 'about.journey.p3')} />
-      </div>
+  <Row index="01" label={t(currentLang, 'about.journey.title')}>
+    <div class="prose-body max-w-2xl">
+      <p set:html={t(currentLang, 'about.journey.p1')} />
+      <p set:html={t(currentLang, 'about.journey.p2')} />
+      <p set:html={t(currentLang, 'about.journey.p3')} />
     </div>
-  </section>
+  </Row>
 
-  <!-- Beyond code -->
-  <section class="section-sand">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-      <div class="lg:col-span-4">
-        <h2 class="text-3xl md:text-4xl font-medium leading-tight" style="color: var(--color-ink);">
-          {t(currentLang, 'about.beyond.title')}
-        </h2>
-      </div>
-      <div class="lg:col-span-8">
-        <p class="font-display text-2xl md:text-[1.7rem] leading-snug [&_strong]:italic [&_strong]:font-normal [&_strong]:text-[var(--color-clay)]" style="color: var(--color-ink-light);" set:html={t(currentLang, 'about.beyond.p1')} />
-        <a href={getLocalizedPath('/music', currentLang)} class="inline-flex items-center gap-2 mt-8 text-sm font-medium link-underline" style="color: var(--color-gold);">
-          {t(currentLang, 'nav.music')} <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </section>
+  <Row index="02" label={t(currentLang, 'about.beyond.title')}>
+    <p class="font-display text-2xl md:text-3xl leading-snug max-w-3xl [&_strong]:italic [&_strong]:font-light" style="color: var(--color-ink);" set:html={t(currentLang, 'about.beyond.p1')} />
+  </Row>
 
-  <!-- Values + Currently -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-16">
-    <div>
-      <SectionHeading title={t(currentLang, 'about.values.title')} />
-      <ol class="space-y-6">
-        {values.map((key, i) => (
-          <li class="flex gap-5" style={``}>
-            <span class="index-number text-2xl w-8 shrink-0">{String(i + 1).padStart(2, '0')}</span>
-            <span class="leading-relaxed [&_strong]:block [&_strong]:font-display [&_strong]:text-xl [&_strong]:font-medium [&_strong]:mb-1 [&_strong]:text-[--color-ink]" style="color: var(--color-ink-light);" set:html={t(currentLang, `about.values.${key}`).replace(/<\/strong>\s*-\s*/, '</strong>')} />
-          </li>
-        ))}
-      </ol>
-    </div>
+  <Row index="03" label={t(currentLang, 'about.values.title')}>
+    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8 max-w-3xl">
+      {values.map((key, i) => {
+        const v = splitValue(t(currentLang, `about.values.${key}`));
+        return (
+          <div>
+            <dt class="text-xs tabular-nums muted mb-2">0{i + 1}</dt>
+            <dd>
+              <p class="font-display text-xl mb-1" style="color: var(--color-ink);">{v.title}</p>
+              <p class="text-[0.95rem] leading-relaxed muted">{v.text}</p>
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  </Row>
 
-    <div>
-      <SectionHeading title={t(currentLang, 'about.currently.title')} />
-      <div class="rounded-2xl p-8 bg-white" style="border: 1px solid var(--color-gold-faded);">
-        <ul class="diamond-list space-y-4" style="color: var(--color-ink-light);">
-          {currently.map((key) => <li class="leading-relaxed">{t(currentLang, `about.currently.${key}`)}</li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
+  <Row index="04" label={t(currentLang, 'about.currently.title')}>
+    <ul class="dash-list space-y-3 max-w-2xl muted">
+      {currently.map((key) => <li class="leading-relaxed">{t(currentLang, `about.currently.${key}`)}</li>)}
+    </ul>
+  </Row>
 </BaseLayout>
