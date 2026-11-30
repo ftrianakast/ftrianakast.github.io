@@ -13,9 +13,9 @@
   --color-ink: #161514;
   --color-ink-light: #6b665e;
   --color-line: #e4ded3;
-  --color-gold: #2f5d46;
+  --color-gold: #9a4a24;
   --color-gold-faded: #e4ded3;
-  --color-clay: #2f5d46;
+  --color-clay: #9a4a24;
 }
 
 :root {
@@ -231,7 +231,7 @@ h2 em,
 .link-arrow:hover,
 .link-underline:hover,
 footer a:hover {
-  color: #8fc0a3 !important;
+  color: var(--f-accent) !important;
 }
 
 /* Handwritten margin notes, like annotations on a score */
@@ -270,12 +270,28 @@ footer a:hover {
   letter-spacing: -0.02em;
 }
 
-/* Footer (dark) */
+/* Footer palette (swap these to restyle the footer) */
+footer {
+  --f-bg: #9a4a24;
+  --f-text: #f6e6da;
+  --f-strong: #fff7f0;
+  --f-muted: #e6bfa6;
+  --f-accent: #ffd8bd;
+  --f-line: rgba(255, 247, 240, 0.22);
+  --f-link: #fbeee4;
+  --f-mark: #fff7f0;
+  --f-mark-opacity: 0.1;
+}
+
+footer .monogram-xl {
+  color: var(--f-mark);
+}
+
 .footer-link {
-  color: #d9d3c8;
+  color: var(--f-link);
   transition: color 0.15s ease;
 }
 
 .footer-link:hover {
-  color: #8fc0a3 !important;
+  color: var(--f-accent) !important;
 }
