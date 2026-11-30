@@ -94,9 +94,9 @@ const navItems = [
   { path: '/contact', key: 'nav.contact' },
 ];
 const footerCopy = {
-  es: { thanks: 'Gracias por pasar.', talkA: '¿Tomamos', talkB: 'un tinto?', site: 'Sitio', top: 'Arriba' },
-  en: { thanks: 'Thanks for stopping by.', talkA: "Let's grab a", talkB: 'coffee.', site: 'Site', top: 'Top' },
-  de: { thanks: 'Danke fürs Vorbeischauen.', talkA: 'Auf einen', talkB: 'Kaffee?', site: 'Seite', top: 'Nach oben' },
+  es: { thanks: 'Gracias por pasar.', site: 'Sitio', top: 'Arriba' },
+  en: { thanks: 'Thanks for stopping by.', site: 'Site', top: 'Top' },
+  de: { thanks: 'Danke fürs Vorbeischauen.', site: 'Seite', top: 'Nach oben' },
 }[currentLang as 'es' | 'en' | 'de'];
 const socialLinks = [
   { href: 'https://github.com/ftrianakast', label: 'GitHub', icon: 'github', external: true },
@@ -105,7 +105,6 @@ const socialLinks = [
   { href: 'https://cumbe-music.github.io/', label: 'Cumbé', icon: 'music', external: true },
   { href: 'mailto:ftrianakast@gmail.com', label: 'Email', icon: 'email', external: false },
 ] as const;
-const showFooterCta = !(basePath === '/' || basePath.startsWith('/contact'));
 const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.startsWith(path));
 ---
 
@@ -224,21 +223,8 @@ const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.s
       <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10 pt-16 md:pt-24 pb-14 md:pb-20">
         <div class="md:col-span-7">
           <p class="note mb-6" style="color: var(--f-accent);">{footerCopy.thanks}</p>
-          {showFooterCta ? (
-            <>
-              <p class="font-display text-5xl md:text-7xl leading-[0.95]" style="color: var(--f-strong);">
-                {footerCopy.talkA} <em class="accent-italic" style="color: var(--f-accent);">{footerCopy.talkB}</em>
-              </p>
-              <a href="mailto:ftrianakast@gmail.com" class="inline-block mt-8 font-display text-xl md:text-3xl underline underline-offset-[0.3em] decoration-1 decoration-[var(--f-line)] hover:decoration-[var(--f-accent)] transition-colors" style="color: var(--f-strong);">
-                ftrianakast@gmail.com
-              </a>
-            </>
-          ) : (
-            <>
-              <p class="font-display text-4xl md:text-5xl leading-tight" style="color: var(--f-strong);">Felipe Triana <em class="accent-italic" style="color: var(--f-accent);">Castañeda</em></p>
-              <p class="mt-4 text-sm" style="color: var(--f-muted);">{t(currentLang, 'footer.subtitle')} · {t(currentLang, 'footer.location')}</p>
-            </>
-          )}
+          <p class="font-display text-4xl md:text-5xl leading-tight" style="color: var(--f-strong);">Felipe Triana <em class="accent-italic" style="color: var(--f-accent);">Castañeda</em></p>
+          <p class="mt-4 text-sm" style="color: var(--f-muted);">{t(currentLang, 'footer.subtitle')} · {t(currentLang, 'footer.location')}</p>
         </div>
 
         <div class="md:col-span-5 grid grid-cols-2 gap-8 text-sm md:pt-14">
