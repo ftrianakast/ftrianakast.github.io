@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { t, getLangFromUrl, getLocalizedPath, languages, defaultLang } from '../i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import LanguagePersistence from '../components/LanguagePersistence.astro';
+import Icon from '../components/ui/Icon.astro';
 
 interface Props {
   title: string;
@@ -97,6 +98,13 @@ const footerCopy = {
   en: { thanks: 'Thanks for stopping by.', talkA: "Let's grab a", talkB: 'coffee.', site: 'Site', top: 'Top' },
   de: { thanks: 'Danke fürs Vorbeischauen.', talkA: 'Auf einen', talkB: 'Kaffee?', site: 'Seite', top: 'Nach oben' },
 }[currentLang as 'es' | 'en' | 'de'];
+const socialLinks = [
+  { href: 'https://github.com/ftrianakast', label: 'GitHub', icon: 'github', external: true },
+  { href: 'https://www.linkedin.com/in/ftrianakast', label: 'LinkedIn', icon: 'linkedin', external: true },
+  { href: 'https://felipetriana.substack.com', label: 'Substack', icon: 'substack', external: true },
+  { href: 'https://cumbe-music.github.io/', label: 'Cumbé', icon: 'music', external: true },
+  { href: 'mailto:ftrianakast@gmail.com', label: 'Email', icon: 'email', external: false },
+] as const;
 const showFooterCta = !(basePath === '/' || basePath.startsWith('/contact'));
 const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.startsWith(path));
 ---
@@ -236,20 +244,22 @@ const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.s
         <div class="md:col-span-5 grid grid-cols-2 gap-8 text-sm md:pt-14">
           <div>
             <p class="label mb-4" style="color: #8f897f;">{footerCopy.site}</p>
-            <ul class="space-y-2">
+            <ul class="space-y-1.5">
               {navItems.map(({ path, key }) => (
-                <li><a href={getLocalizedPath(path, currentLang)} class="footer-link">{t(currentLang, key)}</a></li>
+                <li class="h-6 flex items-center"><a href={getLocalizedPath(path, currentLang)} class="footer-link">{t(currentLang, key)}</a></li>
               ))}
             </ul>
           </div>
           <div>
             <p class="label mb-4" style="color: #8f897f;">{t(currentLang, 'footer.connect')}</p>
-            <ul class="space-y-2">
-              <li><a href="https://github.com/ftrianakast" target="_blank" rel="noopener me" class="footer-link">GitHub ↗</a></li>
-              <li><a href="https://www.linkedin.com/in/ftrianakast" target="_blank" rel="noopener me" class="footer-link">LinkedIn ↗</a></li>
-              <li><a href="https://felipetriana.substack.com" target="_blank" rel="noopener me" class="footer-link">Substack ↗</a></li>
-              <li><a href="https://cumbe-music.github.io/" target="_blank" rel="noopener" class="footer-link">Cumbé ↗</a></li>
-              <li><a href="mailto:ftrianakast@gmail.com" class="footer-link">Email</a></li>
+            <ul class="space-y-1.5">
+              {socialLinks.map(({ href, label, icon, external }) => (
+                <li class="h-6 flex items-center">
+                  <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener me' : undefined} class="footer-link inline-flex items-center gap-2.5">
+                    <Icon name={icon} class="w-4 h-4 opacity-80" />{label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

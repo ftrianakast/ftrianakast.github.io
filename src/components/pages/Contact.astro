@@ -2,15 +2,16 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../ui/PageHeader.astro';
 import Row from '../ui/Row.astro';
+import Icon from '../ui/Icon.astro';
 import { t, getLangFromUrl, getCvUrl } from '../../i18n';
 
 const currentLang = getLangFromUrl(Astro.url);
 
 const methods = [
-  { key: 'email', href: 'mailto:ftrianakast@gmail.com' },
-  { key: 'github', href: 'https://github.com/ftrianakast' },
-  { key: 'linkedin', href: 'https://www.linkedin.com/in/ftrianakast' },
-  { key: 'location' },
+  { key: 'email', icon: 'email', href: 'mailto:ftrianakast@gmail.com' },
+  { key: 'github', icon: 'github', href: 'https://github.com/ftrianakast' },
+  { key: 'linkedin', icon: 'linkedin', href: 'https://www.linkedin.com/in/ftrianakast' },
+  { key: 'location', icon: 'location' },
 ];
 
 const lookingFor = ['remote', 'discussions', 'speaking', 'collaborations'];
@@ -23,7 +24,7 @@ const lookingFor = ['remote', 'discussions', 'speaking', 'collaborations'];
 
   <Row index="01" label={t(currentLang, 'footer.connect')}>
     <ul class="max-w-3xl">
-      {methods.map(({ key, href }, i) => (
+      {methods.map(({ key, icon, href }, i) => (
         <li style={i > 0 ? 'border-top: 1px solid var(--color-line);' : ''}>
           {href ? (
             <a
@@ -32,7 +33,7 @@ const lookingFor = ['remote', 'discussions', 'speaking', 'collaborations'];
               rel={href.startsWith('mailto') ? undefined : 'noopener me'}
               class="group grid grid-cols-12 gap-4 py-5 items-baseline"
             >
-              <span class="col-span-4 sm:col-span-3 text-sm muted">{t(currentLang, `contact.methods.${key}.title`)}</span>
+              <span class="col-span-4 sm:col-span-3 text-sm muted inline-flex items-center gap-2.5"><Icon name={icon as any} class="w-4 h-4 transition-colors group-hover:text-[--color-clay]" />{t(currentLang, `contact.methods.${key}.title`)}</span>
               <span class="col-span-8 sm:col-span-5 font-display text-xl break-words" style="color: var(--color-ink);">{t(currentLang, `contact.methods.${key}.value`)}</span>
               <span class="hidden sm:flex col-span-4 text-sm muted justify-between">
                 {t(currentLang, `contact.methods.${key}.description`)}
@@ -41,7 +42,7 @@ const lookingFor = ['remote', 'discussions', 'speaking', 'collaborations'];
             </a>
           ) : (
             <div class="grid grid-cols-12 gap-4 py-5 items-baseline">
-              <span class="col-span-4 sm:col-span-3 text-sm muted">{t(currentLang, `contact.methods.${key}.title`)}</span>
+              <span class="col-span-4 sm:col-span-3 text-sm muted inline-flex items-center gap-2.5"><Icon name={icon as any} class="w-4 h-4 transition-colors group-hover:text-[--color-clay]" />{t(currentLang, `contact.methods.${key}.title`)}</span>
               <span class="col-span-8 sm:col-span-5 font-display text-xl" style="color: var(--color-ink);">{t(currentLang, `contact.methods.${key}.value`)}</span>
               <span class="hidden sm:block col-span-4 text-sm muted">{t(currentLang, `contact.methods.${key}.description`)}</span>
             </div>
