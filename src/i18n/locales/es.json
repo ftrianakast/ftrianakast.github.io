@@ -1,6 +1,14 @@
 {
   "meta": {
-    "defaultDescription": "Ingeniero de Software Staff, entusiasta de IA y músico colombiano radicado en Berlín"
+    "defaultDescription": "Ingeniero de Software Staff, entusiasta de IA y músico colombiano radicado en Berlín",
+    "pages": {
+      "home": "Felipe Triana Castañeda: Staff Software Engineer en eBay en Berlín. Sistemas distribuidos, aplicaciones con LLMs y música tradicional colombiana de gaita con Cumbé.",
+      "about": "Quién es Felipe Triana Castañeda: ingeniero de software colombiano en Berlín, 12+ años en sistemas distribuidos (eBay, Zalando) y fundador del grupo de gaitas Cumbé.",
+      "work": "Experiencia de Felipe Triana Castañeda: Staff Software Engineer en eBay, Zalando y más. Java, Scala, microservicios, sistemas distribuidos e integración de IA.",
+      "music": "Cumbé, grupo de música tradicional de gaitas de los Montes de María en Berlín, fundado por Felipe Triana Castañeda. Gaita, percusión y bandola llanera.",
+      "blog": "Escritos de Felipe Triana Castañeda sobre música tradicional colombiana, tecnología e IA, publicados en Substack.",
+      "contact": "Contacta a Felipe Triana Castañeda: ingeniería de software, IA, conciertos de Cumbé o colaboraciones musicales en Berlín."
+    }
   },
   "nav": {
     "home": "Inicio",
@@ -25,7 +33,12 @@
       "tagline": "Construyendo sistemas distribuidos con IA · Tocando música colombiana · Radicado en Berlín",
       "viewWork": "Ver Mi Trabajo",
       "getInTouch": "Ponerse en Contacto",
-      "downloadCV": "Descargar CV"
+      "downloadCV": "Descargar CV",
+      "eyebrow": "Staff Software Engineer · eBay · Berlín",
+      "previously": "Trayectoria",
+      "imageAlt": "Dibujo de Cumbé, el grupo de gaitas de Felipe en Berlín",
+      "caption": "Cumbé · gaitas de los Montes de María en Berlín",
+      "contactLink": "o escríbeme"
     },
     "highlights": {
       "title": "Lo Que Hago",

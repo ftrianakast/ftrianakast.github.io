@@ -1,16 +1,98 @@
 ---
 import '../styles/global.css';
-import { t, getLangFromUrl, getLocalizedPath } from '../i18n';
+import { t, getLangFromUrl, getLocalizedPath, languages, defaultLang } from '../i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import LanguagePersistence from '../components/LanguagePersistence.astro';
 
 interface Props {
   title: string;
   description?: string;
+  image?: string;
 }
 
 const currentLang = getLangFromUrl(Astro.url);
-const { title, description = t(currentLang, 'meta.defaultDescription') } = Astro.props;
+const site = Astro.site ?? new URL('https://ftrianakast.github.io');
+
+// Path without the language prefix, e.g. "/about" or "/"
+const basePath =
+  Astro.url.pathname
+    .replace(new RegExp(`^/(${Object.keys(languages).join('|')})(?=/|$)`), '')
+    .replace(/\/+$/, '') || '/';
+
+// Per-page description from i18n (meta.pages.<key>), falling back to the default
+const pageKey = basePath === '/' ? 'home' : basePath.slice(1).split('/')[0];
+const pageDescription = t(currentLang, `meta.pages.${pageKey}`);
+const fallbackDescription =
+  typeof pageDescription === 'string' && !pageDescription.startsWith('meta.')
+    ? pageDescription
+    : t(currentLang, 'meta.defaultDescription');
+
+const { title, description = fallbackDescription, image = '/og-image.png' } = Astro.props;
+
+// Absolute URL with trailing slash (matches how GitHub Pages serves the files)
+const absUrl = (path: string) => {
+  const withSlash = path.endsWith('/') ? path : `${path}/`;
+  return new URL(withSlash, site).href;
+};
+
+const canonicalUrl = absUrl(getLocalizedPath(basePath, currentLang));
+const alternates = Object.keys(languages).map((lang) => ({
+  lang,
+  href: absUrl(getLocalizedPath(basePath, lang)),
+}));
+const ogImage = new URL(image, site).href;
+const ogLocales: Record<string, string> = { es: 'es_ES', en: 'en_US', de: 'de_DE' };
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.href}#person`,
+  name: 'Felipe Triana Castañeda',
+  alternateName: ['Felipe Triana', 'ftrianakast'],
+  url: site.href,
+  image: ogImage,
+  jobTitle: 'Staff Software Engineer',
+  worksFor: { '@type': 'Organization', name: 'eBay', url: 'https://www.ebay.com' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad de los Andes' },
+  nationality: 'Colombian',
+  address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
+  knowsAbout: [
+    'Distributed systems',
+    'Java',
+    'Scala',
+    'Microservices',
+    'Large language models',
+    'Prompt engineering',
+    'Colombian traditional music',
+    'Gaita',
+  ],
+  knowsLanguage: ['es', 'en', 'de'],
+  email: 'mailto:ftrianakast@gmail.com',
+  sameAs: [
+    'https://github.com/ftrianakast',
+    'https://www.linkedin.com/in/ftrianakast',
+    'https://felipetriana.substack.com',
+  ],
+};
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Felipe Triana Castañeda',
+  url: site.href,
+  inLanguage: ['es', 'en', 'de'],
+  author: { '@id': `${site.href}#person` },
+};
+
+const navItems = [
+  { path: '/', key: 'nav.home' },
+  { path: '/about', key: 'nav.about' },
+  { path: '/work', key: 'nav.work' },
+  { path: '/music', key: 'nav.music' },
+  { path: '/blog', key: 'nav.blog' },
+  { path: '/contact', key: 'nav.contact' },
+];
+const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.startsWith(path));
 ---
 
 <!DOCTYPE html>
@@ -18,20 +100,56 @@ const { title, description = t(currentLang, 'meta.defaultDescription') } = Astro
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content={description}>
   <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="author" content="Felipe Triana Castañeda">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#faf8f4">
+  <meta name="generator" content={Astro.generator}>
+
+  <link rel="canonical" href={canonicalUrl}>
+  {alternates.map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={href} />)}
+  <link rel="alternate" hreflang="x-default" href={absUrl(getLocalizedPath(basePath, defaultLang))}>
+  <link rel="sitemap" href="/sitemap-index.xml">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content={basePath === '/' ? 'profile' : 'website'}>
+  <meta property="og:site_name" content="Felipe Triana Castañeda">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Felipe Triana Castañeda, Staff Software Engineer & musician, Berlin">
+  <meta property="og:locale" content={ogLocales[currentLang]}>
+  {Object.keys(languages).filter((l) => l !== currentLang).map((l) => (
+    <meta property="og:locale:alternate" content={ogLocales[l]} />
+  ))}
+  {basePath === '/' && <meta property="profile:first_name" content="Felipe" />}
+  {basePath === '/' && <meta property="profile:last_name" content="Triana Castañeda" />}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+
+  <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+  {basePath === '/' && <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />}
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Macondo&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Macondo&display=swap" rel="stylesheet">
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen flex flex-col">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full btn-primary">Skip to content</a>
   <LanguagePersistence />
-  <nav class="fixed top-0 w-full parchment backdrop-blur-md z-50 border-b-2 border-[--color-gold]" style="border-bottom-color: var(--color-gold);">
+  <nav class="fixed top-0 w-full nav-surface z-50" aria-label="Main">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
         <div class="flex items-center gap-6">
-          <a href={getLocalizedPath('/', currentLang)} class="font-macondo text-2xl text-ink hover:text-[--color-gold] transition-colors" style="color: var(--color-ink);">
+          <a href={getLocalizedPath('/', currentLang)} class="font-signature text-2xl" style="color: var(--color-ink);" aria-label="Felipe Triana Castañeda">
             FT
           </a>
           <div class="hidden md:block">
@@ -39,20 +157,22 @@ const { title, description = t(currentLang, 'meta.defaultDescription') } = Astro
           </div>
         </div>
 
-        <div class="hidden md:flex space-x-8">
-          <a href={getLocalizedPath('/', currentLang)} class="font-macondo hover:text-[--color-gold] transition-colors" style="color: var(--color-ink-light);">{t(currentLang, 'nav.home')}</a>
-          <a href={getLocalizedPath('/about', currentLang)} class="font-macondo hover:text-[--color-gold] transition-colors" style="color: var(--color-ink-light);">{t(currentLang, 'nav.about')}</a>
-          <a href={getLocalizedPath('/work', currentLang)} class="font-macondo hover:text-[--color-gold] transition-colors" style="color: var(--color-ink-light);">{t(currentLang, 'nav.work')}</a>
-          <a href={getLocalizedPath('/music', currentLang)} class="font-macondo hover:text-[--color-gold] transition-colors" style="color: var(--color-ink-light);">{t(currentLang, 'nav.music')}</a>
-          <a href={getLocalizedPath('/blog', currentLang)} class="font-macondo hover:text-[--color-gold] transition-colors" style="color: var(--color-ink-light);">{t(currentLang, 'nav.blog')}</a>
-          <a href={getLocalizedPath('/contact', currentLang)} class="font-macondo hover:text-[--color-gold] transition-colors" style="color: var(--color-ink-light);">{t(currentLang, 'nav.contact')}</a>
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+          {navItems.map(({ path, key }) => (
+            <a
+              href={getLocalizedPath(path, currentLang)}
+              aria-current={isActive(path) ? 'page' : undefined}
+              style={`color: ${isActive(path) ? 'var(--color-ink)' : 'var(--color-ink-light)'};`}
+              class:list={['link-underline', isActive(path) && 'font-semibold']}
+            >{t(currentLang, key)}</a>
+          ))}
         </div>
 
         <!-- Mobile language switcher and menu button -->
         <div class="md:hidden flex items-center gap-4">
           <LanguageSwitcher />
-          <button id="mobile-menu-button" class="p-2">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button id="mobile-menu-button" class="p-2" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
           </button>
@@ -61,48 +181,51 @@ const { title, description = t(currentLang, 'meta.defaultDescription') } = Astro
 
       <!-- Mobile menu -->
       <div id="mobile-menu" class="hidden md:hidden pb-4">
-        <a href={getLocalizedPath('/', currentLang)} class="block py-2 font-macondo hover:text-[--color-gold]" style="color: var(--color-ink-light);">{t(currentLang, 'nav.home')}</a>
-        <a href={getLocalizedPath('/about', currentLang)} class="block py-2 font-macondo hover:text-[--color-gold]" style="color: var(--color-ink-light);">{t(currentLang, 'nav.about')}</a>
-        <a href={getLocalizedPath('/work', currentLang)} class="block py-2 font-macondo hover:text-[--color-gold]" style="color: var(--color-ink-light);">{t(currentLang, 'nav.work')}</a>
-        <a href={getLocalizedPath('/music', currentLang)} class="block py-2 font-macondo hover:text-[--color-gold]" style="color: var(--color-ink-light);">{t(currentLang, 'nav.music')}</a>
-        <a href={getLocalizedPath('/blog', currentLang)} class="block py-2 font-macondo hover:text-[--color-gold]" style="color: var(--color-ink-light);">{t(currentLang, 'nav.blog')}</a>
-        <a href={getLocalizedPath('/contact', currentLang)} class="block py-2 font-macondo hover:text-[--color-gold]" style="color: var(--color-ink-light);">{t(currentLang, 'nav.contact')}</a>
+        {navItems.map(({ path, key }) => (
+          <a
+            href={getLocalizedPath(path, currentLang)}
+            aria-current={isActive(path) ? 'page' : undefined}
+            class="block py-2 font-medium"
+            style={`color: ${isActive(path) ? 'var(--color-ink)' : 'var(--color-ink-light)'};`}
+          >{t(currentLang, key)}</a>
+        ))}
       </div>
     </div>
   </nav>
 
-  <main class="pt-16">
+  <main id="main" class="pt-16 flex-1">
     <slot />
   </main>
 
-  <footer class="border-t-2" style="background-color: var(--color-ink); border-top-color: var(--color-gold); color: var(--color-parchment);">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+  <footer class="on-dark" style="background-color: var(--color-ink); color: #d6d3d1;">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div>
-          <h3 class="font-macondo text-xl mb-4" style="color: var(--color-gold);">{t(currentLang, 'footer.title')}</h3>
+          <p class="font-display text-xl mb-3" style="color: #fafaf9;">{t(currentLang, 'footer.title')}</p>
           <p class="text-sm">{t(currentLang, 'footer.subtitle')}</p>
           <p class="text-sm">{t(currentLang, 'footer.location')}</p>
         </div>
         <div>
-          <h3 class="font-macondo mb-4" style="color: var(--color-gold);">{t(currentLang, 'footer.quickLinks')}</h3>
+          <p class="eyebrow mb-4">{t(currentLang, 'footer.quickLinks')}</p>
           <div class="flex flex-col space-y-2 text-sm">
-            <a href={getLocalizedPath('/about', currentLang)} class="hover:text-[--color-gold] transition-colors">{t(currentLang, 'nav.about')}</a>
-            <a href={getLocalizedPath('/work', currentLang)} class="hover:text-[--color-gold] transition-colors">{t(currentLang, 'nav.work')}</a>
-            <a href={getLocalizedPath('/blog', currentLang)} class="hover:text-[--color-gold] transition-colors">{t(currentLang, 'nav.blog')}</a>
+            <a href={getLocalizedPath('/about', currentLang)} class="hover:text-[--color-gold]">{t(currentLang, 'nav.about')}</a>
+            <a href={getLocalizedPath('/work', currentLang)} class="hover:text-[--color-gold]">{t(currentLang, 'nav.work')}</a>
+            <a href={getLocalizedPath('/music', currentLang)} class="hover:text-[--color-gold]">{t(currentLang, 'nav.music')}</a>
+            <a href={getLocalizedPath('/blog', currentLang)} class="hover:text-[--color-gold]">{t(currentLang, 'nav.blog')}</a>
           </div>
         </div>
         <div>
-          <h3 class="font-macondo mb-4" style="color: var(--color-gold);">{t(currentLang, 'footer.connect')}</h3>
+          <p class="eyebrow mb-4">{t(currentLang, 'footer.connect')}</p>
           <div class="flex flex-col space-y-2 text-sm">
-            <a href="https://github.com/ftrianakast" target="_blank" class="hover:text-[--color-gold] transition-colors">GitHub</a>
-            <a href="https://linkedin.com/in/ftrianakast" target="_blank" class="hover:text-[--color-gold] transition-colors">LinkedIn</a>
-            <a href="mailto:ftrianakast@gmail.com" class="hover:text-[--color-gold] transition-colors">Email</a>
+            <a href="https://github.com/ftrianakast" target="_blank" rel="noopener me" class="hover:text-[--color-gold]">GitHub</a>
+            <a href="https://www.linkedin.com/in/ftrianakast" target="_blank" rel="noopener me" class="hover:text-[--color-gold]">LinkedIn</a>
+            <a href="https://felipetriana.substack.com" target="_blank" rel="noopener me" class="hover:text-[--color-gold]">Substack</a>
+            <a href="mailto:ftrianakast@gmail.com" class="hover:text-[--color-gold]">Email</a>
           </div>
         </div>
       </div>
-      <div class="ornamental-divider mt-8 mb-8"></div>
-      <div class="text-center text-sm">
-        <p>&copy; {new Date().getFullYear()} Felipe Triana Castañeda</p>
+      <div class="mt-12 pt-6 text-xs" style="border-top: 1px solid rgba(250, 250, 249, 0.12); color: #a8a29e;">
+        <p>&copy; {new Date().getFullYear()} Felipe Triana Castañeda · Berlin</p>
       </div>
     </div>
   </footer>
@@ -113,7 +236,8 @@ const { title, description = t(currentLang, 'meta.defaultDescription') } = Astro
     const menu = document.getElementById('mobile-menu');
 
     button?.addEventListener('click', () => {
-      menu?.classList.toggle('hidden');
+      const isOpen = !menu?.classList.toggle('hidden');
+      button.setAttribute('aria-expanded', String(isOpen));
     });
   </script>
 </body>
