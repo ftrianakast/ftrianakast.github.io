@@ -21,7 +21,7 @@ const lookingFor = ['remote', 'discussions', 'speaking', 'collaborations'];
     <a href="mailto:ftrianakast@gmail.com" class="inline-block mt-10 font-display text-3xl md:text-4xl link-underline" style="color: var(--color-ink);">ftrianakast@gmail.com</a>
   </PageHeader>
 
-  <Row label={t(currentLang, 'footer.connect')}>
+  <Row index="01" label={t(currentLang, 'footer.connect')}>
     <ul class="max-w-3xl">
       {methods.map(({ key, href }, i) => (
         <li style={i > 0 ? 'border-top: 1px solid var(--color-line);' : ''}>
@@ -54,7 +54,7 @@ const lookingFor = ['remote', 'discussions', 'speaking', 'collaborations'];
     </a>
   </Row>
 
-  <Row label={t(currentLang, 'contact.lookingFor.title')}>
+  <Row index="02" label={t(currentLang, 'contact.lookingFor.title')}>
     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8 max-w-3xl">
       {lookingFor.map((key) => (
         <div>

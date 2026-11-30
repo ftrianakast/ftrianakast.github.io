@@ -26,8 +26,8 @@ const skills = ['ai', 'languages', 'frameworks', 'apis', 'databases', 'infrastru
     </a>
   </PageHeader>
 
-  {roles.map(({ key, tags }) => (
-    <Row label={t(currentLang, `work.${key}.dates`)}>
+  {roles.map(({ key, tags }, i) => (
+    <Row index={String(i + 1).padStart(2, '0')} label={t(currentLang, `work.${key}.dates`)}>
       <h2 class="text-3xl md:text-4xl mb-2" style="color: var(--color-ink);">{t(currentLang, `work.${key}.title`)}</h2>
       <p class="text-sm muted mb-8">{t(currentLang, `work.${key}.company`)}</p>
       <ul class="dash-list space-y-3 max-w-3xl muted">
@@ -39,7 +39,7 @@ const skills = ['ai', 'languages', 'frameworks', 'apis', 'databases', 'infrastru
     </Row>
   ))}
 
-  <Row label={t(currentLang, 'work.skills.title')}>
+  <Row index={String(roles.length + 1).padStart(2, '0')} label={t(currentLang, 'work.skills.title')}>
     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8 max-w-3xl">
       {skills.map((key) => (
         <div>

@@ -215,3 +215,57 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Signature details                                                   */
+/* ------------------------------------------------------------------ */
+
+/* One warm accent, used sparingly */
+h1 em,
+h2 em,
+.accent-italic,
+.accent {
+  color: var(--color-clay);
+}
+
+.link-arrow:hover,
+.link-underline:hover,
+footer a:hover {
+  color: var(--color-clay) !important;
+}
+
+/* Handwritten margin notes, like annotations on a score */
+.note {
+  font-family: var(--font-family-signature);
+  color: var(--color-clay);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+/* Section index in labels */
+.label-index {
+  color: var(--color-clay);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Career rows: quiet hover */
+.career-row {
+  transition: padding-left 0.2s ease;
+}
+
+.career-row:hover {
+  padding-left: 0.5rem;
+}
+
+.career-row:hover .career-company {
+  font-style: italic;
+  color: var(--color-clay);
+}
+
+/* Oversized monogram closing the page */
+.monogram-xl {
+  font-family: var(--font-family-signature);
+  line-height: 0.8;
+  color: var(--color-clay);
+  letter-spacing: -0.02em;
+}

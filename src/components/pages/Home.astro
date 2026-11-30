@@ -9,6 +9,12 @@ const currentLang = getLangFromUrl(Astro.url);
 
 const highlights = ['engineering', 'ai', 'music'];
 
+const notes = {
+  es: { career: '12+ años, de Bogotá a Berlín', contact: 'escríbeme' },
+  en: { career: '12+ years, Bogotá to Berlin', contact: 'write to me' },
+  de: { career: '12+ Jahre, von Bogotá nach Berlin', contact: 'schreib mir' },
+}[currentLang as 'es' | 'en' | 'de'];
+
 // Career at a glance
 const career = [
   { years: '2022 —', company: 'eBay', role: 'work.ebayStaff.title' },
@@ -54,17 +60,16 @@ const career = [
           fetchpriority="high"
           class="sketch-fused w-3/4 md:w-full max-w-xs mx-auto h-auto"
         />
-        <figcaption class="mt-1 text-xs text-center muted">{t(currentLang, 'home.hero.caption')}</figcaption>
+        <figcaption class="note -mt-2 text-center">↖ {t(currentLang, 'home.hero.caption')}</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- What I do -->
-  <Row label={t(currentLang, 'home.highlights.title')}>
+  <Row index="01" label={t(currentLang, 'home.highlights.title')}>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-      {highlights.map((key, i) => (
+      {highlights.map((key) => (
         <div>
-          <p class="text-xs tabular-nums muted mb-4">0{i + 1}</p>
           <h3 class="text-2xl mb-3" style="color: var(--color-ink);">{t(currentLang, `home.highlights.${key}.title`)}</h3>
           <p class="leading-relaxed text-[0.95rem] muted">{t(currentLang, `home.highlights.${key}.description`)}</p>
         </div>
@@ -73,13 +78,15 @@ const career = [
   </Row>
 
   <!-- Career -->
-  <Row label={t(currentLang, 'nav.work')}>
+  <Row index="02" label={t(currentLang, 'nav.work')} note={notes.career}>
     <ul>
       {career.map(({ years, company, role }, i) => (
-        <li class="grid grid-cols-12 gap-4 py-4 items-baseline" style={i > 0 ? 'border-top: 1px solid var(--color-line);' : ''}>
-          <span class="col-span-4 sm:col-span-3 text-sm tabular-nums muted">{years}</span>
-          <span class="col-span-8 sm:col-span-3 font-display text-xl" style="color: var(--color-ink);">{company}</span>
-          <span class="col-span-12 sm:col-span-6 text-sm muted">{t(currentLang, role)}</span>
+        <li style={i > 0 ? 'border-top: 1px solid var(--color-line);' : ''}>
+          <a href={getLocalizedPath('/work', currentLang)} class="career-row grid grid-cols-12 gap-4 py-4 items-baseline">
+            <span class="col-span-4 sm:col-span-3 text-sm tabular-nums muted">{years}</span>
+            <span class="career-company col-span-8 sm:col-span-3 font-display text-xl" style="color: var(--color-ink);">{company}</span>
+            <span class="col-span-12 sm:col-span-6 text-sm muted">{t(currentLang, role)}</span>
+          </a>
         </li>
       ))}
     </ul>
@@ -89,7 +96,7 @@ const career = [
   </Row>
 
   <!-- Contact -->
-  <Row label={t(currentLang, 'nav.contact')}>
+  <Row index="03" label={t(currentLang, 'nav.contact')} note={notes.contact}>
     <p class="font-display text-3xl md:text-5xl leading-tight max-w-3xl" style="color: var(--color-ink);">
       {t(currentLang, 'home.cta.description')}
     </p>

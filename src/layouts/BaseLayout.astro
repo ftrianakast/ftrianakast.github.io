@@ -157,6 +157,9 @@ const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.s
           <div class="hidden md:block">
             <LanguageSwitcher />
           </div>
+          <span class="hidden lg:inline text-xs muted tabular-nums" aria-label="Local time in Berlin">
+            {currentLang === 'es' ? 'Berlín' : 'Berlin'} <span data-berlin-time>--:--</span>
+          </span>
         </div>
 
         <div class="hidden md:flex items-center gap-7 text-sm">
@@ -203,7 +206,7 @@ const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.s
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 py-14 text-sm" style="border-top: 1px solid var(--color-line);">
         <div class="md:col-span-3">
-          <span class="font-signature text-2xl leading-none" style="color: var(--color-ink);">FT</span>
+          <p class="note">{currentLang === 'de' ? 'Danke fürs Vorbeischauen.' : currentLang === 'en' ? 'Thanks for stopping by.' : 'Gracias por pasar.'}</p>
         </div>
         <div class="md:col-span-3">
           <p style="color: var(--color-ink);">Felipe Triana Castañeda</p>
@@ -222,11 +225,21 @@ const isActive = (path: string) => (path === '/' ? basePath === '/' : basePath.s
           <a href="mailto:ftrianakast@gmail.com" class="muted hover:text-[--color-ink] w-fit">Email</a>
         </div>
       </div>
-      <p class="pb-10 text-xs muted">&copy; {new Date().getFullYear()} Felipe Triana Castañeda</p>
+      <div class="flex items-end justify-between gap-6 pb-10 pt-6" style="border-top: 1px solid var(--color-line);">
+        <p class="text-xs muted">&copy; {new Date().getFullYear()} Felipe Triana Castañeda</p>
+        <span class="monogram-xl text-[7rem] md:text-[11rem] select-none" aria-hidden="true">FT</span>
+      </div>
     </div>
   </footer>
 
   <script>
+    // Live Berlin time in the nav
+    const timeEls = document.querySelectorAll('[data-berlin-time]');
+    const fmt = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
+    const tick = () => timeEls.forEach((el) => (el.textContent = fmt.format(new Date())));
+    tick();
+    setInterval(tick, 30000);
+
     // Mobile menu toggle
     const button = document.getElementById('mobile-menu-button');
     const menu = document.getElementById('mobile-menu');

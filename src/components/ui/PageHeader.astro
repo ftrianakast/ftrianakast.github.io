@@ -11,7 +11,7 @@ const { index, eyebrow, title, accent, subtitle } = Astro.props;
 ---
 
 <header class="max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-16 md:pt-28 md:pb-24">
-  <p class="label mb-8"><span class="tabular-nums">{index}</span><span class="mx-3 opacity-50">/</span>{eyebrow}</p>
+  <p class="label mb-8"><span class="label-index">{index}</span><span class="mx-3 opacity-50">/</span>{eyebrow}</p>
   <h1 class="text-5xl sm:text-6xl md:text-[5.25rem] leading-[1] max-w-4xl" style="color: var(--color-ink);">
     {title}{accent && <> <em>{accent}</em></>}
   </h1>
