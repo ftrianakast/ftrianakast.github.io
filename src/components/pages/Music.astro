@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../ui/PageHeader.astro';
 import Row from '../ui/Row.astro';
+import Staff from '../ui/Staff.astro';
 import { t, getLangFromUrl, getLocalizedPath } from '../../i18n';
 import cumbeSketch from '../../assets/cumbe-sketch.png';
 import { posts, type Lang } from '../../data/posts';
@@ -10,9 +10,9 @@ import { posts, type Lang } from '../../data/posts';
 const currentLang = getLangFromUrl(Astro.url);
 const lang = currentLang as Lang;
 const copy = {
-  es: { fromBlog: 'Del blog', instruments: 'Instrumentos y estudio', visit: 'Visitar Cumbé' },
-  en: { fromBlog: 'From the blog', instruments: 'Instruments & study', visit: 'Visit Cumbé' },
-  de: { fromBlog: 'Vom Blog', instruments: 'Instrumente & Studium', visit: 'Cumbé besuchen' },
+  es: { fromBlog: 'Del blog', instruments: 'Instrumentos y estudio', visit: 'Visitar Cumbé', note: 'gaita hembra, en sol', founded: 'desde 2025' },
+  en: { fromBlog: 'From the blog', instruments: 'Instruments & study', visit: 'Visit Cumbé', note: 'gaita hembra, in G', founded: 'since 2025' },
+  de: { fromBlog: 'Vom Blog', instruments: 'Instrumente & Studium', visit: 'Cumbé besuchen', note: 'Gaita hembra, in G', founded: 'seit 2025' },
 }[lang];
 const post = posts[0];
 
@@ -20,32 +20,95 @@ const instruments = ['gaita', 'percussion', 'bandola', 'harmony'];
 ---
 
 <BaseLayout title={t(currentLang, 'music.title')}>
-  <PageHeader index="03" eyebrow={t(currentLang, 'nav.music')} title={t(currentLang, 'music.heading')} subtitle={t(currentLang, 'music.subtitle')} />
+  <!-- Header with large sketch -->
+  <header class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 md:pt-20">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+      <div class="md:col-span-7 pb-4 md:pb-16">
+        <p class="label mb-6 md:mb-8"><span class="label-index">03</span><span class="mx-3 opacity-50">/</span>{t(currentLang, 'nav.music')}</p>
+        <h1 class="text-6xl sm:text-7xl md:text-[7.5rem] leading-[0.9]" style="color: var(--color-ink);">
+          {t(currentLang, 'music.heading')}
+        </h1>
+        <p class="mt-6 md:mt-8 text-lg md:text-xl leading-relaxed max-w-md muted">{t(currentLang, 'music.subtitle')}</p>
+      </div>
+      <figure class="md:col-span-5 relative">
+        <Image
+          src={cumbeSketch}
+          alt="Felipe tocando gaita"
+          widths={[360, 540, 720]}
+          sizes="(min-width: 768px) 380px, 60vw"
+          loading="eager"
+          class="sketch-fused w-3/5 sm:w-2/5 md:w-full max-w-sm mx-auto h-auto"
+        />
+        <figcaption class="note text-center mt-1 md:mt-0 md:text-left md:absolute md:right-0 md:top-[18%] text-[0.95rem] md:max-w-[8rem] leading-tight">
+          <span class="md:hidden">↑ </span><span class="hidden md:inline">← </span>{copy.note}
+        </figcaption>
+      </figure>
+    </div>
+  </header>
 
-  <Row index="01" label="Cumbé">
-    <div class="grid grid-cols-1 lg:grid-cols-9 gap-10 items-center">
-      <div class="lg:col-span-5">
-        <p class="text-sm muted mb-6">{t(currentLang, 'music.cumbe.subtitle')}</p>
-        <p class="font-display text-xl md:text-[1.75rem] leading-snug" style="color: var(--color-ink);">{t(currentLang, 'music.cumbe.description')}</p>
+  <!-- Staff divider -->
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-8 md:mt-0">
+    <Staff />
+  </div>
+
+  <!-- Cumbé -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+      <div class="md:col-span-3">
+        <h2 class="label"><span class="label-index mr-3">01</span>Cumbé</h2>
+        <p class="note mt-3 hidden md:block">{copy.founded}</p>
+      </div>
+      <div class="md:col-span-9">
+        <p class="font-display italic font-light leading-[0.85] text-[5.5rem] sm:text-[8rem] md:text-[11rem] -ml-1 accent">Cumbé</p>
+        <p class="mt-6 text-sm muted">{t(currentLang, 'music.cumbe.subtitle')}</p>
+        <p class="mt-6 text-lg leading-relaxed max-w-2xl muted">{t(currentLang, 'music.cumbe.description')}</p>
         <a href="https://cumbe-music.github.io/" target="_blank" rel="noopener" class="btn-primary px-6 py-3 mt-8">
           {copy.visit} <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <div class="lg:col-span-4">
-        <Image src={cumbeSketch} alt="Cumbé" widths={[360, 540, 720]} sizes="(min-width: 1024px) 340px, 60vw" class="sketch-fused w-3/5 sm:w-2/5 lg:w-full max-w-xs mx-auto h-auto" />
+    </div>
+  </section>
+
+  <!-- Instruments: interactive index -->
+  <Row index="02" label={copy.instruments}>
+    <div class="grid grid-cols-1 lg:grid-cols-9 gap-8 lg:gap-12" data-instruments>
+      <ul class="lg:col-span-5" role="tablist" aria-orientation="vertical">
+        {instruments.map((key, i) => (
+          <li style={i > 0 ? 'border-top: 1px solid var(--color-line);' : ''}>
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${key}`}
+              aria-controls={`panel-${key}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-key={key}
+              class="instrument-tab group w-full flex items-baseline gap-5 py-4 text-left"
+            >
+              <span class="text-xs label-index w-6 shrink-0">0{i + 1}</span>
+              <span class="instrument-name font-display text-3xl md:text-5xl leading-tight transition-colors">
+                {t(currentLang, `music.instruments.${key}.title`)}
+              </span>
+            </button>
+            <!-- mobile: description inline -->
+            <p class="lg:hidden pb-5 pl-11 text-[0.95rem] leading-relaxed muted">{t(currentLang, `music.instruments.${key}.description`)}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="hidden lg:block lg:col-span-4 relative">
+        {instruments.map((key, i) => (
+          <div
+            role="tabpanel"
+            id={`panel-${key}`}
+            aria-labelledby={`tab-${key}`}
+            data-panel={key}
+            class:list={['instrument-panel lg:sticky lg:top-28 pt-5', i !== 0 && 'hidden']}
+          >
+            <p class="note mb-3">0{i + 1} — {t(currentLang, `music.instruments.${key}.title`)}</p>
+            <p class="text-lg leading-relaxed" style="color: var(--color-ink);">{t(currentLang, `music.instruments.${key}.description`)}</p>
+          </div>
+        ))}
       </div>
     </div>
-  </Row>
-
-  <Row index="02" label={copy.instruments}>
-    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 max-w-3xl">
-      {instruments.map((key) => (
-        <div>
-          <dt class="font-display text-2xl mb-2" style="color: var(--color-ink);">{t(currentLang, `music.instruments.${key}.title`)}</dt>
-          <dd class="text-[0.95rem] leading-relaxed muted">{t(currentLang, `music.instruments.${key}.description`)}</dd>
-        </div>
-      ))}
-    </dl>
   </Row>
 
   <Row index="03" label={copy.fromBlog}>
@@ -61,3 +124,41 @@ const instruments = ['gaita', 'percussion', 'bandola', 'harmony'];
     <a href={getLocalizedPath('/contact', currentLang)} class="link-arrow">{t(currentLang, 'music.cta.button')} <span class="arrow" aria-hidden="true">→</span></a>
   </Row>
 </BaseLayout>
+
+<style>
+  .instrument-tab .instrument-name {
+    color: #b9b1a4;
+  }
+  .instrument-tab[aria-selected='true'] .instrument-name,
+  .instrument-tab:hover .instrument-name {
+    color: var(--color-ink);
+  }
+  .instrument-tab[aria-selected='true'] .instrument-name {
+    font-style: italic;
+  }
+  @media (max-width: 1023px) {
+    .instrument-tab .instrument-name {
+      color: var(--color-ink);
+      font-style: normal !important;
+    }
+    .instrument-tab {
+      pointer-events: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-instruments]').forEach((root) => {
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
+    const select = (key: string) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.key === key)));
+      panels.forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== key));
+    };
+    tabs.forEach((tab) => {
+      tab.addEventListener('mouseenter', () => select(tab.dataset.key!));
+      tab.addEventListener('focus', () => select(tab.dataset.key!));
+      tab.addEventListener('click', () => select(tab.dataset.key!));
+    });
+  });
+</script>

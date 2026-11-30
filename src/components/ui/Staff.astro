@@ -1,0 +1,31 @@
+---
+/**
+ * A five-line music staff used as a divider, with a few note heads
+ * tracing a small melody. Purely decorative.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+// x position (0-1000), staff step (0 = bottom line, 8 = top line; odd = space)
+const notes = [
+  [120, 2], [190, 4], [260, 5], [330, 4], [400, 6], [470, 7], [540, 5],
+  [610, 4], [680, 2], [750, 3], [820, 4], [890, 1],
+];
+const lineY = (i: number) => 8 + i * 9; // 5 lines, 9px apart, top at 8
+const stepY = (s: number) => lineY(4) - s * 4.5;
+---
+
+<svg class={className} viewBox="0 0 1000 60" preserveAspectRatio="none" width="100%" height="60" aria-hidden="true" focusable="false">
+  {[0, 1, 2, 3, 4].map((i) => (
+    <line x1="0" x2="1000" y1={lineY(i)} y2={lineY(i)} stroke="var(--color-line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+  ))}
+</svg>
+<div class:list={['relative -mt-[60px] h-[60px] pointer-events-none', className]} aria-hidden="true">
+  {notes.map(([x, s]) => (
+    <span
+      class="absolute block w-[9px] h-[7px] rounded-[50%] -translate-x-1/2 -translate-y-1/2 -rotate-[20deg]"
+      style={`left: ${x / 10}%; top: ${stepY(s)}px; background-color: var(--color-clay);`}
+    ></span>
+  ))}
+</div>
