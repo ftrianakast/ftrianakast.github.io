@@ -13,9 +13,9 @@
   --color-ink: #161514;
   --color-ink-light: #6b665e;
   --color-line: #e4ded3;
-  --color-gold: #9a4a24;
+  --color-gold: #2f5d46;
   --color-gold-faded: #e4ded3;
-  --color-clay: #9a4a24;
+  --color-clay: #2f5d46;
 }
 
 :root {
@@ -231,7 +231,7 @@ h2 em,
 .link-arrow:hover,
 .link-underline:hover,
 footer a:hover {
-  color: #e0a27c !important;
+  color: #8fc0a3 !important;
 }
 
 /* Handwritten margin notes, like annotations on a score */
@@ -277,5 +277,5 @@ footer a:hover {
 }
 
 .footer-link:hover {
-  color: #e0a27c !important;
+  color: #8fc0a3 !important;
 }
