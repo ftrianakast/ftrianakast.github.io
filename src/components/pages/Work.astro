@@ -6,40 +6,155 @@ import { splitTitle } from '../ui/splitTitle';
 import { t, getLangFromUrl, getCvUrl } from '../../i18n';
 
 const currentLang = getLangFromUrl(Astro.url);
+const lang = currentLang as 'es' | 'en' | 'de';
 const heading = splitTitle(t(currentLang, 'work.heading'));
 
+// start/end as fractional years (month / 12); end null = present
 const roles = [
-  { key: 'ebayStaff', tags: ['Java 17+', 'Spring Boot', 'Scala', 'Kotlin', 'GraphQL', 'Kafka', 'Kubernetes'] },
-  { key: 'ebaySenior', tags: ['Scala', 'Java', 'Microservices'] },
-  { key: 'zalando', tags: ['Java 8', 'Spring Boot', 'NodeJS', 'AWS', 'Docker'] },
-  { key: 'prodigious', tags: ['Java', 'Adobe Experience Manager', 'Apache Sling'] },
-  { key: 'aentropico', tags: ['Scala', 'Akka', 'Spark', 'Machine Learning'] },
+  { key: 'ebayStaff', company: 'eBay', short: 'eBay · Staff', start: 2022 + 2 / 12, end: null, tags: ['Java 17+', 'Spring Boot', 'Scala', 'Kotlin', 'GraphQL', 'Kafka', 'Kubernetes'] },
+  { key: 'ebaySenior', company: 'eBay', short: 'eBay · Senior', start: 2018 + 10 / 12, end: 2022 + 2 / 12, tags: ['Scala', 'Java', 'Microservices'] },
+  { key: 'zalando', company: 'Zalando', start: 2017 + 4 / 12, end: 2018 + 10 / 12, tags: ['Java 8', 'Spring Boot', 'NodeJS', 'AWS', 'Docker'] },
+  { key: 'prodigious', company: 'Prodigious', start: 2015 + 2 / 12, end: 2017 + 3 / 12, tags: ['Java', 'Adobe Experience Manager', 'Apache Sling'] },
+  { key: 'aentropico', company: 'Aentropico', start: 2013 + 7 / 12, end: 2014 + 11 / 12, tags: ['Scala', 'Akka', 'Spark', 'Machine Learning'] },
 ];
 
+const now = new Date();
+const nowYear = now.getFullYear() + now.getMonth() / 12;
+const axisStart = 2013;
+const axisEnd = Math.ceil(nowYear);
+const span = axisEnd - axisStart;
+const pct = (y: number) => ((y - axisStart) / span) * 100;
+const ticks = [2013, 2016, 2019, 2022, axisEnd];
+
 const skills = ['ai', 'languages', 'frameworks', 'apis', 'databases', 'infrastructure'];
+
+const copy = {
+  es: {
+    timeline: 'Trayectoria',
+    stats: [
+      { value: '12+', label: 'años construyendo software' },
+      { value: '5', label: 'empresas' },
+      { value: '2', label: 'países · Colombia y Alemania' },
+      { value: '100M+', label: 'usuarios en las plataformas' },
+    ],
+    more: (n: number) => `+ ${n} más`,
+    less: 'menos',
+    today: 'hoy',
+  },
+  en: {
+    timeline: 'Timeline',
+    stats: [
+      { value: '12+', label: 'years building software' },
+      { value: '5', label: 'companies' },
+      { value: '2', label: 'countries · Colombia & Germany' },
+      { value: '100M+', label: 'users on the platforms' },
+    ],
+    more: (n: number) => `+ ${n} more`,
+    less: 'less',
+    today: 'now',
+  },
+  de: {
+    timeline: 'Werdegang',
+    stats: [
+      { value: '12+', label: 'Jahre Softwareentwicklung' },
+      { value: '5', label: 'Unternehmen' },
+      { value: '2', label: 'Länder · Kolumbien & Deutschland' },
+      { value: '100M+', label: 'Nutzer auf den Plattformen' },
+    ],
+    more: (n: number) => `+ ${n} weitere`,
+    less: 'weniger',
+    today: 'heute',
+  },
+}[lang];
+
+// "eBay · Berlín, Alemania" -> "Berlín"
+const cityOf = (company: string) => (company.split('·')[1] ?? '').split(',')[0].trim();
 ---
 
 <BaseLayout title={t(currentLang, 'work.title')}>
   <PageHeader index="02" eyebrow={t(currentLang, 'nav.work')} title={heading.title} accent={heading.accent} subtitle={t(currentLang, 'work.subtitle')}>
-    <a href={getCvUrl(currentLang)} target="_blank" rel="noopener noreferrer" class="link-arrow mt-10">
+    <a href={getCvUrl(currentLang)} target="_blank" rel="noopener noreferrer" class="link-arrow mt-8 md:mt-10">
       {t(currentLang, 'work.downloadCV')} <span class="arrow" aria-hidden="true">↓</span>
     </a>
+
+    <dl class="mt-14 md:mt-20 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 pt-8" style="border-top: 1px solid var(--color-line);">
+      {copy.stats.map(({ value, label }) => (
+        <div>
+          <dt class="font-display text-4xl md:text-5xl leading-none mb-2" style="color: var(--color-ink);">{value}</dt>
+          <dd class="text-sm muted leading-snug">{label}</dd>
+        </div>
+      ))}
+    </dl>
   </PageHeader>
 
-  {roles.map(({ key, tags }, i) => (
-    <Row index={String(i + 1).padStart(2, '0')} label={t(currentLang, `work.${key}.dates`)}>
-      <h2 class="text-[1.75rem] md:text-4xl leading-tight mb-2" style="color: var(--color-ink);">{t(currentLang, `work.${key}.title`)}</h2>
-      <p class="text-sm muted mb-6 md:mb-8">{t(currentLang, `work.${key}.company`)}</p>
-      <ul class="dash-list space-y-3 max-w-3xl muted">
-        {t(currentLang, `work.${key}.responsibilities`).map((item: string) => (
-          <li class="leading-relaxed">{item}</li>
-        ))}
+  <!-- Timeline -->
+  <Row index="01" label={copy.timeline}>
+    <div class="relative">
+      <ul class="space-y-3">
+        {roles.slice().reverse().map((r) => {
+          const left = pct(r.start);
+          const width = pct(r.end ?? nowYear) - left;
+          const current = r.end === null;
+          return (
+            <li class="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[8rem_1fr] items-center gap-3">
+              <a href={`#${r.key}`} class="text-sm truncate hover:text-[--color-clay]" style="color: var(--color-ink);">{(r as any).short ?? r.company}</a>
+              <div class="relative h-6">
+                <div class="absolute inset-y-1/2 left-0 right-0 h-px" style="background-color: var(--color-line);"></div>
+                <a
+                  href={`#${r.key}`}
+                  class="absolute top-1/2 -translate-y-1/2 h-[7px] rounded-full transition-opacity hover:opacity-70"
+                  style={`left: ${left}%; width: ${width}%; background-color: ${current ? 'var(--color-clay)' : 'var(--color-ink)'};`}
+                  aria-label={`${r.company}: ${t(currentLang, `work.${r.key}.dates`)}`}
+                ></a>
+              </div>
+            </li>
+          );
+        })}
       </ul>
-      <p class="mt-8 text-sm muted">{tags.join(' · ')}</p>
-    </Row>
-  ))}
+      <!-- axis -->
+      <div class="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[8rem_1fr] gap-3 mt-4">
+        <span></span>
+        <div class="relative h-5 text-xs muted tabular-nums">
+          {ticks.map((y) => (
+            <span class:list={['absolute -translate-x-1/2 first:translate-x-0 last:-translate-x-full', (y === 2016 || y === 2019) && 'hidden sm:inline']} style={`left: ${pct(y)}%;`}>
+              {y === axisEnd ? copy.today : y}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Row>
 
-  <Row index={String(roles.length + 1).padStart(2, '0')} label={t(currentLang, 'work.skills.title')}>
+  {roles.map(({ key, tags }, i) => {
+    const items: string[] = t(currentLang, `work.${key}.responsibilities`);
+    const shown = items.slice(0, 2);
+    const rest = items.slice(2);
+    return (
+      <div id={key} class="scroll-mt-20">
+        <Row index={String(i + 2).padStart(2, '0')} label={t(currentLang, `work.${key}.dates`)} note={cityOf(t(currentLang, `work.${key}.company`))}>
+          <h2 class="text-[1.75rem] md:text-4xl leading-tight mb-2" style="color: var(--color-ink);">{t(currentLang, `work.${key}.title`)}</h2>
+          <p class="text-sm muted mb-6 md:mb-8">{t(currentLang, `work.${key}.company`)}</p>
+          <ul class="dash-list space-y-3 max-w-3xl muted">
+            {shown.map((item) => <li class="leading-relaxed">{item}</li>)}
+          </ul>
+          {rest.length > 0 && (
+            <details class="group max-w-3xl mt-3">
+              <summary class="list-none cursor-pointer select-none text-sm font-medium inline-flex items-center gap-1 hover:text-[--color-clay] [&::-webkit-details-marker]:hidden" style="color: var(--color-ink);">
+                <span class="group-open:hidden">{copy.more(rest.length)}</span>
+                <span class="hidden group-open:inline">{copy.less}</span>
+              </summary>
+              <ul class="dash-list space-y-3 mt-3 muted">
+                {rest.map((item) => <li class="leading-relaxed">{item}</li>)}
+              </ul>
+            </details>
+          )}
+          <p class="mt-7 text-sm muted">{tags.join(' · ')}</p>
+        </Row>
+      </div>
+    );
+  })}
+
+  <Row index={String(roles.length + 2).padStart(2, '0')} label={t(currentLang, 'work.skills.title')}>
     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8 max-w-3xl">
       {skills.map((key) => (
         <div>
