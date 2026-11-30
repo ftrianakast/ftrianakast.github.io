@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { splitTitle } from '../ui/splitTitle';
+import { t, getLangFromUrl, getCvUrl } from '../../i18n';
+
+const currentLang = getLangFromUrl(Astro.url);
+const heading = splitTitle(t(currentLang, 'work.heading'));
+
+const roles = [
+  { key: 'ebayStaff', tags: ['Java 17+', 'Spring Boot', 'Scala', 'Kotlin', 'GraphQL', 'Kafka', 'Kubernetes'] },
+  { key: 'ebaySenior', tags: ['Scala', 'Java', 'Microservices'] },
+  { key: 'zalando', tags: ['Java 8', 'Spring Boot', 'NodeJS', 'AWS', 'Docker'] },
+  { key: 'prodigious', tags: ['Java', 'Adobe Experience Manager', 'Apache Sling'] },
+  { key: 'aentropico', tags: ['Scala', 'Akka', 'Spark', 'Machine Learning'] },
+];
+
+const skills = ['ai', 'languages', 'frameworks', 'apis', 'databases', 'infrastructure'];
+
+// "Mar 2022 - Presente" -> "2022"
+const startYear = (dates: string) => (dates.match(/\d{4}/) ?? [''])[0];
+---
+
+<BaseLayout title={t(currentLang, 'work.title')}>
+  <PageHeader index="02" eyebrow={t(currentLang, 'nav.work')} title={heading.title} accent={heading.accent} subtitle={t(currentLang, 'work.subtitle')}>
+    <div class="mt-9 rise" style="--rise-delay: 240ms;">
+      <a href={getCvUrl(currentLang)} target="_blank" rel="noopener noreferrer" class="btn-primary px-6 py-3">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>
+        </svg>
+        {t(currentLang, 'work.downloadCV')}
+      </a>
+    </div>
+  </PageHeader>
+
+  <!-- Timeline -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+    <ol>
+      {roles.map(({ key, tags }, i) => (
+        <li class="reveal grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-12" style={i > 0 ? 'border-top: 1px solid var(--color-gold-faded);' : ''}>
+          <div class="md:col-span-3">
+            <p class="font-display italic font-light text-6xl md:text-7xl leading-none" style={`color: ${i === 0 ? 'var(--color-clay)' : 'var(--color-gold-faded)'};`}>
+              {startYear(t(currentLang, `work.${key}.dates`))}
+            </p>
+            <p class="mt-3 text-sm" style="color: var(--color-ink-light);">{t(currentLang, `work.${key}.dates`)}</p>
+          </div>
+          <div class="md:col-span-9">
+            <h2 class="text-2xl md:text-3xl font-medium mb-1" style="color: var(--color-ink);">{t(currentLang, `work.${key}.title`)}</h2>
+            <p class="eyebrow mb-6">{t(currentLang, `work.${key}.company`)}</p>
+            <ul class="diamond-list space-y-3 mb-6" style="color: var(--color-ink-light);">
+              {t(currentLang, `work.${key}.responsibilities`).map((item: string) => (
+                <li class="leading-relaxed">{item}</li>
+              ))}
+            </ul>
+            <div class="flex flex-wrap gap-2">
+              {tags.map((tag) => <span class="chip">{tag}</span>)}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Skills (jungle) -->
+  <section class="section-jungle">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24">
+      <h2 class="reveal text-4xl md:text-5xl font-medium mb-14" style="color: #f5efe4;">{t(currentLang, 'work.skills.title')}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px rounded-2xl overflow-hidden" style="background-color: rgba(224, 184, 114, 0.22);">
+        {skills.map((key, i) => (
+          <div class="reveal p-8" style={`background-color: var(--color-jungle); --reveal-delay: ${(i % 3) * 90}ms;`}>
+            <p class="eyebrow mb-3">{t(currentLang, `work.skills.${key}.title`)}</p>
+            <p class="leading-relaxed" style="color: #ddd6c7;">{t(currentLang, `work.skills.${key}.description`)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
