@@ -38,14 +38,14 @@ const instruments = ['gaita', 'percussion', 'bandola', 'harmony'];
   <!-- Header with large sketch -->
   <header class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 md:pt-16">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0 items-end">
-      <div class="md:col-span-6 md:pb-12">
+      <div class="md:col-span-6 lg:col-span-5 md:pb-12">
         <p class="label mb-6 md:mb-8"><span class="label-index">03</span><span class="mx-3 opacity-50">/</span>{t(currentLang, 'nav.music')}</p>
         <h1 class="text-6xl sm:text-7xl md:text-[8rem] leading-[0.88]" style="color: var(--color-ink);">
           {t(currentLang, 'music.heading')}
         </h1>
         <p class="mt-6 md:mt-8 text-lg md:text-xl leading-relaxed max-w-sm muted">{t(currentLang, 'music.subtitle')}</p>
       </div>
-      <figure class="md:col-span-6 relative md:flex md:justify-start md:pl-6">
+      <figure class="md:col-span-6 lg:col-span-7 relative md:flex md:justify-start md:pl-6 lg:pl-2">
         <SketchScene class="hidden lg:block absolute left-0 top-0 w-[560px] h-[464px]" />
         <Image
           src={cumbeSketch}
