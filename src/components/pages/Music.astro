@@ -17,6 +17,20 @@ const copy = {
 }[lang];
 const post = posts[0];
 
+// Décima shown beside the sketch (kept in Spanish in every language)
+const decima = [
+  'Y ese día que yo me muera,',
+  'no quiero que me hagan rezos,',
+  'si después de mi deceso',
+  'sigo siendo calavera.',
+  'La persona que me quiera',
+  'muestre su amor efectivo',
+  'antes que yo haga mi arribo',
+  'al puerto no sé de dónde,',
+  'y como el muerto no responde',
+  'quiero que me quieran vivo.',
+];
+
 const instruments = ['gaita', 'percussion', 'bandola', 'harmony'];
 ---
 
@@ -41,16 +55,26 @@ const instruments = ['gaita', 'percussion', 'bandola', 'harmony'];
           loading="eager"
           class="relative sketch-fused w-3/5 sm:w-2/5 mx-auto md:mx-0 md:w-auto md:h-[29rem] h-auto"
         />
-        <figcaption class="hidden md:block note absolute left-[20.5rem] top-[47%] text-[0.95rem] leading-tight whitespace-nowrap">
+        <figcaption class="hidden lg:block note absolute left-[20.5rem] top-[34%] text-[0.95rem] leading-tight whitespace-nowrap">
           ← {copy.note}
         </figcaption>
-        <p class="md:hidden note text-center mt-1 text-[0.95rem]">↑ {copy.note}</p>
+        <blockquote class="decima hidden lg:block absolute left-[20.5rem] top-[43%]" lang="es">
+          <span class="decima-mark" aria-hidden="true">“</span>
+          <p>{decima.slice(0, 4).map((l) => <>{l}<br /></>)}</p>
+          <p class="mt-2">{decima.slice(4).map((l) => <>{l}<br /></>)}</p>
+        </blockquote>
+        <p class="lg:hidden note text-center mt-1 text-[0.95rem]">↑ {copy.note}</p>
+        <blockquote class="decima lg:hidden relative mt-10 mx-auto w-fit pl-6" lang="es">
+          <span class="decima-mark" aria-hidden="true">“</span>
+          <p>{decima.slice(0, 4).map((l) => <>{l}<br /></>)}</p>
+          <p class="mt-2">{decima.slice(4).map((l) => <>{l}<br /></>)}</p>
+        </blockquote>
       </figure>
     </div>
   </header>
 
   <!-- Staff divider -->
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-8 md:mt-2 overflow-hidden" data-staff>
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-8 lg:mt-10 overflow-hidden" data-staff>
     <Staff class="min-w-[680px] md:min-w-0" />
   </div>
 
@@ -129,6 +153,27 @@ const instruments = ['gaita', 'percussion', 'bandola', 'harmony'];
 </BaseLayout>
 
 <style>
+  .decima {
+    font-family: var(--font-family-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: var(--color-ink-light);
+  }
+  .decima-mark {
+    position: absolute;
+    left: -1.6rem;
+    top: -0.9rem;
+    font-family: var(--font-family-display);
+    font-style: normal;
+    font-size: 3.2rem;
+    line-height: 1;
+    color: var(--color-clay);
+  }
+  .decima.lg\:hidden .decima-mark {
+    left: -0.2rem;
+  }
   .instrument-tab .instrument-name {
     color: #b9b1a4;
   }
