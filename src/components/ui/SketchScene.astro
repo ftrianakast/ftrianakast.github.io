@@ -1,0 +1,52 @@
+---
+/**
+ * Decorative layer around the gaita sketch on the Music page:
+ * one melody rising from the gaita and a second one drifting down
+ * toward the staff below, as if the sound became the written score. Coordinates assume a 544 x 464 box
+ * with the sketch starting at x = 24 (left aligned, 29rem tall).
+ */
+import { noteQuarterUp, note8thUp, note16thUp } from './musicGlyphs';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+
+const S = 0.034; // glyph scale (≈ 34px tall notes)
+const down = [
+  { d: noteQuarterUp, x: 300, y: 338, o: 0.75, r: 4 },
+  { d: note8thUp, x: 360, y: 372, o: 0.6, r: -6 },
+  { d: note16thUp, x: 424, y: 392, o: 0.45, r: 5 },
+  { d: note8thUp, x: 486, y: 420, o: 0.32, r: -4 },
+];
+const notes = [
+  { d: note8thUp, x: 262, y: 168, o: 0.95, r: -8 },
+  { d: noteQuarterUp, x: 322, y: 120, o: 0.85, r: 6 },
+  { d: note8thUp, x: 384, y: 104, o: 0.72, r: -5 },
+  { d: note16thUp, x: 440, y: 70, o: 0.56, r: 9 },
+  { d: note8thUp, x: 498, y: 44, o: 0.4, r: -7 },
+  { d: noteQuarterUp, x: 536, y: 18, o: 0.25, r: 5 },
+];
+---
+
+<svg
+  class:list={['pointer-events-none', className]}
+  viewBox="0 0 560 464"
+  preserveAspectRatio="xMinYMin meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- melody line -->
+  <path d="M212 196 C 270 176, 290 132, 340 118 S 420 100, 460 70 S 520 28, 556 12" fill="none" stroke="var(--color-clay)" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="2 6" stroke-linecap="round" />
+
+  <!-- second melody, drifting down toward the staff -->
+  <path d="M196 244 C 236 262, 262 318, 300 334 S 360 370, 400 386 S 480 412, 556 448" fill="none" stroke="var(--color-clay)" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="2 6" stroke-linecap="round" />
+  {down.map((n) => (
+    <path d={n.d} fill="var(--color-clay)" fill-opacity={n.o} transform={`translate(${n.x} ${n.y}) rotate(${n.r}) scale(${S * 0.85} ${-S * 0.85})`} />
+  ))}
+
+  <!-- notes -->
+  {notes.map((n) => (
+    <path d={n.d} fill="var(--color-clay)" fill-opacity={n.o} transform={`translate(${n.x} ${n.y}) rotate(${n.r}) scale(${S} ${-S})`} />
+  ))}
+</svg>
