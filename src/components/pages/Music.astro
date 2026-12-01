@@ -21,33 +21,34 @@ const instruments = ['gaita', 'percussion', 'bandola', 'harmony'];
 
 <BaseLayout title={t(currentLang, 'music.title')}>
   <!-- Header with large sketch -->
-  <header class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 md:pt-20">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
-      <div class="md:col-span-7 pb-4 md:pb-16">
+  <header class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 md:pt-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-center">
+      <div class="md:col-span-7">
         <p class="label mb-6 md:mb-8"><span class="label-index">03</span><span class="mx-3 opacity-50">/</span>{t(currentLang, 'nav.music')}</p>
         <h1 class="text-6xl sm:text-7xl md:text-[7.5rem] leading-[0.9]" style="color: var(--color-ink);">
           {t(currentLang, 'music.heading')}
         </h1>
         <p class="mt-6 md:mt-8 text-lg md:text-xl leading-relaxed max-w-md muted">{t(currentLang, 'music.subtitle')}</p>
       </div>
-      <figure class="md:col-span-5 relative">
+      <figure class="md:col-span-5 relative md:flex md:justify-end">
+        <figcaption class="hidden md:block note absolute left-0 top-[16%] text-[0.95rem] leading-tight whitespace-nowrap">
+          {copy.note} →
+        </figcaption>
         <Image
           src={cumbeSketch}
           alt="Felipe tocando gaita"
           widths={[360, 540, 720]}
-          sizes="(min-width: 768px) 380px, 60vw"
+          sizes="(min-width: 768px) 300px, 60vw"
           loading="eager"
-          class="sketch-fused w-3/5 sm:w-2/5 md:w-full max-w-sm mx-auto h-auto"
+          class="sketch-fused w-3/5 sm:w-2/5 mx-auto md:mx-0 md:w-auto md:h-[30rem] h-auto -mb-1"
         />
-        <figcaption class="note text-center mt-1 md:mt-0 md:text-left md:absolute md:right-0 md:top-[18%] text-[0.95rem] md:max-w-[8rem] leading-tight">
-          <span class="md:hidden">↑ </span><span class="hidden md:inline">← </span>{copy.note}
-        </figcaption>
+        <p class="md:hidden note text-center mt-1 text-[0.95rem]">↑ {copy.note}</p>
       </figure>
     </div>
   </header>
 
   <!-- Staff divider -->
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-8 md:mt-0 overflow-hidden" data-staff>
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-8 md:mt-2 overflow-hidden" data-staff>
     <Staff class="min-w-[680px] md:min-w-0" />
   </div>
 
