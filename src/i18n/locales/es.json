@@ -5,7 +5,7 @@
       "home": "Felipe Triana Castañeda: Staff Software Engineer en eBay en Berlín. Sistemas distribuidos, aplicaciones con LLMs y música tradicional colombiana de gaita con Cumbé.",
       "about": "Quién es Felipe Triana Castañeda: ingeniero de software colombiano en Berlín, 12+ años en sistemas distribuidos (eBay, Zalando) y fundador del grupo de gaitas Cumbé.",
       "work": "Experiencia de Felipe Triana Castañeda: Staff Software Engineer en eBay, Zalando y más. Java, Scala, microservicios, sistemas distribuidos e integración de IA.",
-      "music": "Cumbé, grupo de música tradicional de gaitas de los Montes de María en Berlín, fundado por Felipe Triana Castañeda. Gaita, percusión y bandola llanera.",
+      "music": "Cumbé, grupo de música tradicional de gaitas de los Montes de María en Berlín, fundado por Felipe Triana Castañeda. Gaita y bandola llanera.",
       "blog": "Escritos de Felipe Triana Castañeda sobre música tradicional colombiana, tecnología e IA, publicados en Substack.",
       "contact": "Contacta a Felipe Triana Castañeda: ingeniería de software, IA, conciertos de Cumbé o colaboraciones musicales en Berlín."
     }
@@ -52,7 +52,7 @@
       },
       "music": {
         "title": "Música Colombiana",
-        "description": "Fundador de Cumbé, un grupo de música tradicional de gaita de los Montes de María en Berlín. Tocando gaita y percusión para conectar la herencia colombiana con la escena musical de Berlín."
+        "description": "Fundador de Cumbé, un grupo de música tradicional de gaita de los Montes de María en Berlín. Tocando gaita para conectar la herencia colombiana con la escena musical de Berlín."
       }
     },
     "cta": {
@@ -72,7 +72,7 @@
     },
     "beyond": {
       "title": "Más Allá del Código",
-      "p1": "La música es mi segundo lenguaje. En 2025, fundé <strong>Cumbé</strong>, un ensamble de música tradicional de gaita de los Montes de María en Berlín. Tocamos gaita (flauta colombiana) y percusión, conectando mi herencia colombiana con la diversa escena musical de Berlín. También estudio bandola llanera, el instrumento de cuerda de los Llanos Orientales usado para tocar joropo."
+      "p1": "La música es mi segundo lenguaje. En 2025, fundé <strong>Cumbé</strong>, un ensamble de música tradicional de gaita de los Montes de María en Berlín. Toco la gaita (flauta colombiana), conectando mi herencia colombiana con la diversa escena musical de Berlín. También estudio bandola llanera, el instrumento de cuerda de los Llanos Orientales usado para tocar joropo."
     },
     "values": {
       "title": "Lo Que Valoro",
@@ -196,10 +196,6 @@
       "bandola": {
         "title": "Bandola Llanera",
         "description": "Instrumento de cuerda de los Llanos Orientales. Parte de la familia del laúd, produce tonos brillantes y resonantes perfectos para joropo. Actualmente estudiando este hermoso instrumento de la música llanera."
-      },
-      "percussion": {
-        "title": "Percusión",
-        "description": "Llamador, tambor alegre y tambora son fundamentales en la música de gaita. Estos tambores de origen africano dan el ritmo y la energía a cumbias, porros y puyas de los Montes de María."
       },
       "harmony": {
         "title": "Armonía Musical",

@@ -5,7 +5,7 @@
       "home": "Felipe Triana Castañeda: Staff Software Engineer at eBay in Berlin. Distributed systems, LLM applications, and traditional Colombian gaita music with Cumbé.",
       "about": "About Felipe Triana Castañeda: Colombian software engineer in Berlin with 12+ years in distributed systems (eBay, Zalando) and founder of the gaita ensemble Cumbé.",
       "work": "Experience of Felipe Triana Castañeda: Staff Software Engineer at eBay, Zalando and more. Java, Scala, microservices, distributed systems and AI integration.",
-      "music": "Cumbé, a Berlin-based ensemble playing traditional gaita music from Montes de María, Colombia, founded by Felipe Triana Castañeda. Gaita, percussion and bandola.",
+      "music": "Cumbé, a Berlin-based ensemble playing traditional gaita music from Montes de María, Colombia, founded by Felipe Triana Castañeda. Gaita and bandola.",
       "blog": "Writing by Felipe Triana Castañeda on traditional Colombian music, technology and AI, published on Substack.",
       "contact": "Get in touch with Felipe Triana Castañeda about software engineering, AI, Cumbé concerts or music collaborations in Berlin."
     }
@@ -52,7 +52,7 @@
       },
       "music": {
         "title": "Colombian Music",
-        "description": "Founder of Cumbé, a traditional gaita music group from the Montes de María in Berlin. Playing gaita and percussion to bridge Colombian heritage with Berlin's music scene."
+        "description": "Founder of Cumbé, a traditional gaita music group from the Montes de María in Berlin. Playing gaita to bridge Colombian heritage with Berlin's music scene."
       }
     },
     "cta": {
@@ -72,7 +72,7 @@
     },
     "beyond": {
       "title": "Beyond the Code",
-      "p1": "Music is my second language. In 2025, I founded <strong>Cumbé</strong>, a traditional gaita music ensemble from the Montes de María in Berlin. We play gaita (Colombian flute) and percussion, bridging my Colombian heritage with Berlin's diverse music scene. I also study bandola llanera, the string instrument from the Eastern Plains used to play joropo."
+      "p1": "Music is my second language. In 2025, I founded <strong>Cumbé</strong>, a traditional gaita music ensemble from the Montes de María in Berlin. I play the gaita (Colombian flute), bridging my Colombian heritage with Berlin's diverse music scene. I also study bandola llanera, the string instrument from the Eastern Plains used to play joropo."
     },
     "values": {
       "title": "What I Value",
@@ -196,10 +196,6 @@
       "bandola": {
         "title": "Bandola Llanera",
         "description": "String instrument from the Eastern Plains (Llanos Orientales). Part of the lute family, it produces bright, resonant tones perfect for joropo. Currently studying this beautiful instrument of llanera music."
-      },
-      "percussion": {
-        "title": "Percussion",
-        "description": "Llamador, tambor alegre, and tambora are fundamental to gaita music. These drums of African origin provide the rhythm and energy for cumbias, porros, and puyas from the Montes de María."
       },
       "harmony": {
         "title": "Music Harmony",

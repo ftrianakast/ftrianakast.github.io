@@ -52,7 +52,7 @@
       },
       "music": {
         "title": "Kolumbianische Musik",
-        "description": "Gründer von Cumbé, einer traditionellen Gaita-Musikgruppe aus den Montes de María in Berlin. Spiele Gaita und Perkussion, um das kolumbianische Erbe mit Berlins Musikszene zu verbinden."
+        "description": "Gründer von Cumbé, einer traditionellen Gaita-Musikgruppe aus den Montes de María in Berlin. Spiele Gaita, um das kolumbianische Erbe mit Berlins Musikszene zu verbinden."
       }
     },
     "cta": {
@@ -72,7 +72,7 @@
     },
     "beyond": {
       "title": "Jenseits des Codes",
-      "p1": "Musik ist meine zweite Sprache. 2025 gründete ich <strong>Cumbé</strong>, ein traditionelles Gaita-Musikensemble aus den Montes de María in Berlin. Wir spielen Gaita (kolumbianische Flöte) und Perkussion und verbinden mein kolumbianisches Erbe mit Berlins vielfältiger Musikszene. Ich studiere auch Bandola Llanera, das Saiteninstrument aus den Östlichen Ebenen, das für Joropo verwendet wird."
+      "p1": "Musik ist meine zweite Sprache. 2025 gründete ich <strong>Cumbé</strong>, ein traditionelles Gaita-Musikensemble aus den Montes de María in Berlin. Ich spiele Gaita (kolumbianische Flöte) und verbinde mein kolumbianisches Erbe mit Berlins vielfältiger Musikszene. Ich studiere auch Bandola Llanera, das Saiteninstrument aus den Östlichen Ebenen, das für Joropo verwendet wird."
     },
     "values": {
       "title": "Was mir wichtig ist",
@@ -196,10 +196,6 @@
       "bandola": {
         "title": "Bandola Llanera",
         "description": "Saiteninstrument aus den Östlichen Ebenen (Llanos Orientales). Teil der Lautenfamilie, produziert es helle, resonante Töne, perfekt für Joropo. Studiere derzeit dieses schöne Instrument der Llanera-Musik."
-      },
-      "percussion": {
-        "title": "Perkussion",
-        "description": "Llamador, Tambor Alegre und Tambora sind fundamental für Gaita-Musik. Diese Trommeln afrikanischen Ursprungs geben den Rhythmus und die Energie für Cumbias, Porros und Puyas aus den Montes de María."
       },
       "harmony": {
         "title": "Musikharmonie",
